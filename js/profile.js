@@ -1,0 +1,1 @@
+appArea.innerHTML=`<div class="card"><strong>Demo Investor</strong><small>demo@example.com</small><small>Investor ID: NI-DEMO-001</small></div><div class="panel"><h2>KYC</h2><p>KYC UI तयार छ। Production मा secure KYC provider/backend आवश्यक हुन्छ।</p></div>`;

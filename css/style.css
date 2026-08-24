@@ -1,0 +1,602 @@
+*{box-sizing:border-box}body{margin:0;background:#06101d;color:#eef7ff;font-family:Inter,Arial,sans-serif}a{text-decoration:none;color:inherit}.top{height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 25px;background:#081626ee;border-bottom:1px solid #203a53;position:sticky;top:0;z-index:10;backdrop-filter:blur(15px)}.logo{font-size:20px;font-weight:900;color:#48d8ff}.logo span{color:#fff}.logo small{display:block;font-size:8px;color:#7592aa;letter-spacing:2px}.top nav{display:flex;gap:5px}.top nav a{padding:10px 11px;border-radius:9px;color:#9db2c8;font-size:13px}.top nav a:hover,.top nav .active{background:#102b46;color:#4bdcff}.btn{display:inline-block;border:0;border-radius:10px;padding:12px 17px;background:linear-gradient(135deg,#39d7ff,#159dcc);color:#02131d;font-weight:800;cursor:pointer}.btn.alt{background:#10263a;color:#d8edff;border:1px solid #2a4965}.layout{display:flex;min-height:calc(100vh - 72px)}aside{width:220px;background:#081625;border-right:1px solid #1b324a;padding:20px 13px}aside h4{font-size:11px;color:#607993;margin:16px 9px 7px;text-transform:uppercase}aside a{display:block;padding:11px 13px;margin:3px 0;border-radius:9px;color:#9db2c8}aside a:hover{background:#102a43;color:#4bdcff}main{max-width:1500px;width:100%;margin:auto;padding:28px}.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:22px;padding:38px;border-radius:24px;border:1px solid #21435e;background:radial-gradient(circle at 80% 30%,#123c58,#091728 55%,#06101d);min-height:390px}.cyan{color:#45d6ff;font-weight:800;font-size:12px;letter-spacing:1px}.hero h1{font-size:44px;line-height:1.12;margin:18px 0}.hero h1 b{color:#4be2a0}.hero p{color:#9db3c9;line-height:1.8;max-width:650px}.scene{position:relative;border-radius:22px;min-height:310px;overflow:hidden;background:radial-gradient(circle,#164565,#07121f 60%);border:1px solid #2b526f}.scene span{position:absolute;bottom:16px;left:18px;font-size:10px;color:#7594ac;letter-spacing:2px}.coin{position:absolute;width:75px;height:75px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#e4f1f5,#6496ae);color:#063044;font-size:28px;font-weight:900;box-shadow:0 0 35px #2ad6ff66;animation:float 4s ease-in-out infinite}.a{left:18%;top:20%}.b{right:18%;top:45%;animation-delay:1s}.c{left:40%;bottom:12%;animation-delay:2s}.orb{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);width:80px;height:80px;border-radius:22px;display:grid;place-items:center;background:#12334d;border:1px solid #43d9ff;color:#4be2a0;font-size:32px;box-shadow:0 0 40px #35d9ff55}@keyframes float{50%{transform:translateY(-18px) rotate(8deg)}}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:20px 0}.card,.panel{background:#0b1a2bde;border:1px solid #1d3953;border-radius:17px;padding:20px;box-shadow:0 12px 35px #0003}.card small{color:#7f97ae}.card strong{display:block;font-size:24px;margin:12px 0}.card em{font-style:normal;color:#839ab0;font-size:12px}.green{color:#37df9b!important}.twocol{display:grid;grid-template-columns:2fr 1fr;gap:18px}.head{display:flex;justify-content:space-between}.head span{font-size:10px;color:#79a0ba}.quick{display:grid;grid-template-columns:1fr 1fr;gap:12px}.quick a{padding:18px;border:1px solid #24445f;background:#0c2034;border-radius:13px;font-size:25px}.quick small{display:block;color:#b4c8da;font-size:12px;margin-top:8px}.notice{margin-top:18px;padding:14px;border-radius:12px;background:#102235;border:1px solid #24445e;color:#9fb5ca;font-size:12px;line-height:1.6}.search{width:100%;padding:13px;background:#07111f;color:white;border:1px solid #29415d;border-radius:10px;margin:7px 0}@media(max-width:1000px){aside{display:none}.hero,.twocol{grid-template-columns:1fr}.cards{grid-template-columns:1fr 1fr}.top nav{display:none}}@media(max-width:600px){main{padding:15px}.hero{padding:23px}.hero h1{font-size:31px}.cards{grid-template-columns:1fr}.top{padding:0 15px}}
+/* ================================
+   PREMIUM 3D NOTIFICATION CARDS
+================================ */
+
+.notification-card{
+    position:relative;
+    padding:22px;
+    margin:15px 0;
+
+    /* Glassmorphism */
+    background:rgba(31,42,55,0.6);
+    backdrop-filter:blur(12px);
+    -webkit-backdrop-filter:blur(12px);
+
+    /* 3D border */
+    border:1px solid rgba(255,255,255,0.08);
+    border-left:4px solid #42dcff;
+
+    border-radius:16px;
+
+    color:#fff;
+    text-align:left;
+
+    /* Depth */
+    box-shadow:
+        0 20px 40px rgba(0,0,0,0.4),
+        inset 0 1px 0 rgba(255,255,255,0.1);
+
+    /* Smooth 3D */
+    transform:
+        perspective(1000px)
+        translateY(0)
+        scale(1)
+        rotateX(0deg);
+
+    transform-style:preserve-3d;
+
+    transition:
+        transform .3s cubic-bezier(.25,.8,.25,1),
+        box-shadow .3s ease,
+        border-color .3s ease;
+
+    will-change:transform;
+
+    animation:float3D 5s ease-in-out infinite;
+}
+
+
+/* ================================
+   HOVER 3D ELEVATION
+================================ */
+
+.notification-card:hover{
+    transform:
+        perspective(1000px)
+        translateY(-6px)
+        scale(1.02)
+        rotateX(4deg);
+
+    box-shadow:
+        0 30px 60px rgba(0,0,0,.55),
+        0 0 25px rgba(66,220,255,.20),
+        inset 0 1px 0 rgba(255,255,255,.15);
+}
+
+
+/* ================================
+   CARD ICON
+================================ */
+
+.notification-card .icon{
+    font-size:32px;
+    margin-bottom:10px;
+
+    transform:translateZ(25px);
+
+    filter:
+        drop-shadow(0 0 8px rgba(66,220,255,.5));
+}
+
+
+/* ================================
+   CARD TITLE
+================================ */
+
+.notification-card h2{
+    margin:5px 0 8px;
+    font-size:20px;
+
+    transform:translateZ(20px);
+}
+
+
+/* ================================
+   CARD TEXT
+================================ */
+
+.notification-card p{
+    color:#9db3c8;
+    line-height:1.6;
+
+    transform:translateZ(15px);
+}
+
+
+/* ================================
+   CARD TIME
+================================ */
+
+.notification-card small{
+    display:block;
+    margin-top:12px;
+    color:#708aa1;
+}
+
+
+/* ================================
+   IPO — CYAN
+================================ */
+
+.notification-card.card-ipo{
+    border-left-color:#42dcff;
+}
+
+.notification-card.card-ipo:hover{
+    box-shadow:
+        0 30px 60px rgba(0,0,0,.55),
+        0 0 30px rgba(66,220,255,.35),
+        0 0 8px rgba(66,220,255,.5),
+        inset 0 1px 0 rgba(255,255,255,.15);
+}
+
+
+/* ================================
+   PRICE — AMBER
+================================ */
+
+.notification-card.card-price{
+    border-left-color:#ffc857;
+}
+
+.notification-card.card-price:hover{
+    box-shadow:
+        0 30px 60px rgba(0,0,0,.55),
+        0 0 30px rgba(255,200,87,.30),
+        0 0 8px rgba(255,200,87,.5),
+        inset 0 1px 0 rgba(255,255,255,.15);
+}
+
+
+/* ================================
+   SECURITY — RED
+================================ */
+
+.notification-card.card-security{
+    border-left-color:#ff526b;
+}
+
+.notification-card.card-security:hover{
+    box-shadow:
+        0 30px 60px rgba(0,0,0,.55),
+        0 0 30px rgba(255,82,107,.30),
+        0 0 8px rgba(255,82,107,.5),
+        inset 0 1px 0 rgba(255,255,255,.15);
+}
+
+
+/* ================================
+   3D FLOATING ANIMATION
+================================ */
+
+@keyframes float3D{
+
+    0%{
+        transform:
+            perspective(1000px)
+            translateY(0)
+            rotateX(1deg);
+    }
+
+    50%{
+        transform:
+            perspective(1000px)
+            translateY(-4px)
+            rotateX(2deg);
+    }
+
+    100%{
+        transform:
+            perspective(1000px)
+            translateY(0)
+            rotateX(1deg);
+    }
+
+}
+
+
+/* ================================
+   STAGGERED ANIMATION
+================================ */
+
+.notification-card:nth-child(1){
+    animation-delay:0s;
+}
+
+.notification-card:nth-child(2){
+    animation-delay:.7s;
+}
+
+.notification-card:nth-child(3){
+    animation-delay:1.4s;
+}
+
+.notification-card:nth-child(4){
+    animation-delay:2.1s;
+}
+
+.notification-card:nth-child(5){
+    animation-delay:2.8s;
+}
+
+.notification-card:nth-child(6){
+    animation-delay:3.5s;
+}
+
+
+/* ================================
+   LIGHT REFLECTION
+================================ */
+
+.notification-card::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:1px;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(255,255,255,.35),
+            transparent
+        );
+
+    pointer-events:none;
+}
+
+
+/* ================================
+   MOBILE
+================================ */
+
+@media(max-width:600px){
+
+    .notification-card{
+        padding:18px;
+    }
+
+    .notification-card:hover{
+        transform:
+            perspective(1000px)
+            translateY(-4px)
+            scale(1.01)
+            rotateX(2deg);
+    }
+
+}
+/* =========================================
+   PREMIUM 3D FINTECH CARD ANIMATION
+========================================= */
+
+.card,
+.panel,
+.payment {
+    position: relative;
+    transform-style: preserve-3d;
+    perspective: 1000px;
+    transition:
+        transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1),
+        box-shadow 0.3s ease,
+        border-color 0.3s ease;
+}
+
+/* Glassmorphism cards */
+
+.card {
+    background: rgba(31, 42, 55, 0.6);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    border: 1px solid rgba(255, 255, 255, 0.08);
+
+    box-shadow:
+        0 20px 40px rgba(0, 0, 0, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+
+    will-change: transform;
+    overflow: hidden;
+}
+
+/* Glass light reflection */
+
+.card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background:
+        linear-gradient(
+            120deg,
+            rgba(255,255,255,0.10),
+            transparent 35%,
+            transparent 70%,
+            rgba(66,220,255,0.05)
+        );
+
+    pointer-events: none;
+    border-radius: inherit;
+    transform: translateZ(1px);
+}
+
+/* 3D hover */
+
+.card:hover {
+    transform:
+        translateY(-6px)
+        scale(1.02)
+        perspective(1000px)
+        rotateX(4deg);
+
+    border-color: rgba(66, 220, 255, 0.45);
+
+    box-shadow:
+        0 30px 60px rgba(0, 0, 0, 0.55),
+        0 0 25px rgba(66, 220, 255, 0.18),
+        0 0 60px rgba(66, 220, 255, 0.08),
+        inset 0 1px 0 rgba(255,255,255,0.18);
+}
+
+
+/* =========================================
+   FLOATING 3D ANIMATION
+========================================= */
+
+@keyframes float3D {
+
+    0% {
+        transform:
+            translateY(0)
+            rotateX(1deg)
+            rotateY(0deg);
+    }
+
+    50% {
+        transform:
+            translateY(-4px)
+            rotateX(2deg)
+            rotateY(0.5deg);
+    }
+
+    100% {
+        transform:
+            translateY(0)
+            rotateX(1deg)
+            rotateY(0deg);
+    }
+
+}
+
+
+/* Apply floating effect */
+
+.card {
+    animation:
+        float3D 5s ease-in-out infinite;
+}
+
+
+/* Staggered animation */
+
+.cards .card:nth-child(1) {
+    animation-delay: 0s;
+}
+
+.cards .card:nth-child(2) {
+    animation-delay: 0.7s;
+}
+
+.cards .card:nth-child(3) {
+    animation-delay: 1.4s;
+}
+
+.cards .card:nth-child(4) {
+    animation-delay: 2.1s;
+}
+
+
+/* =========================================
+   PAYMENT 3D
+========================================= */
+
+.payment {
+    background: rgba(31, 42, 55, 0.6);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    border: 1px solid rgba(255,255,255,0.08);
+
+    box-shadow:
+        0 20px 40px rgba(0,0,0,0.4),
+        inset 0 1px 0 rgba(255,255,255,0.1);
+
+    animation:
+        float3D 5.5s ease-in-out infinite;
+}
+
+.payment:nth-child(1) {
+    animation-delay: 0.2s;
+}
+
+.payment:nth-child(2) {
+    animation-delay: 0.8s;
+}
+
+.payment:nth-child(3) {
+    animation-delay: 1.4s;
+}
+
+.payment:nth-child(4) {
+    animation-delay: 2s;
+}
+
+.payment:nth-child(5) {
+    animation-delay: 2.6s;
+}
+
+.payment:nth-child(6) {
+    animation-delay: 3.2s;
+}
+
+.payment:hover {
+    transform:
+        translateY(-8px)
+        scale(1.03)
+        rotateX(4deg);
+
+    border-color: #42dcff;
+
+    box-shadow:
+        0 30px 60px rgba(0,0,0,0.55),
+        0 0 30px rgba(66,220,255,0.30),
+        0 0 70px rgba(66,220,255,0.12),
+        inset 0 1px 0 rgba(255,255,255,0.15);
+}
+
+
+/* =========================================
+   NEON ACCENT EFFECTS
+========================================= */
+
+/* Green financial cards */
+
+.green {
+    text-shadow:
+        0 0 8px rgba(64,224,160,0.45),
+        0 0 18px rgba(64,224,160,0.20);
+}
+
+
+/* Red financial cards */
+
+.red {
+    text-shadow:
+        0 0 8px rgba(255,113,136,0.50),
+        0 0 18px rgba(255,113,136,0.20);
+}
+
+
+/* Cyan headings */
+
+.cyan {
+    text-shadow:
+        0 0 8px rgba(66,220,255,0.55),
+        0 0 20px rgba(66,220,255,0.20);
+}
+
+
+/* =========================================
+   HERO 3D EFFECT
+========================================= */
+
+.hero {
+    transform-style: preserve-3d;
+    perspective: 1200px;
+}
+
+.hero:hover {
+    box-shadow:
+        0 30px 70px rgba(0,0,0,0.45),
+        0 0 40px rgba(66,220,255,0.08);
+}
+
+
+/* =========================================
+   3D ORB
+========================================= */
+
+.orb {
+    animation:
+        orbFloat 4s ease-in-out infinite;
+    transform-style: preserve-3d;
+    will-change: transform, box-shadow;
+}
+
+@keyframes orbFloat {
+
+    0% {
+        transform:
+            translate(-50%, -50%)
+            rotateX(0deg)
+            rotateY(0deg);
+    }
+
+    50% {
+        transform:
+            translate(-50%, -58%)
+            rotateX(8deg)
+            rotateY(10deg);
+    }
+
+    100% {
+        transform:
+            translate(-50%, -50%)
+            rotateX(0deg)
+            rotateY(0deg);
+    }
+
+}
+
+
+/* =========================================
+   QUICK BUTTON 3D
+========================================= */
+
+.quick button {
+    transition:
+        transform 0.3s cubic-bezier(.25,.8,.25,1),
+        box-shadow 0.3s ease,
+        border-color 0.3s ease;
+
+    transform-style: preserve-3d;
+}
+
+.quick button:hover {
+    transform:
+        translateY(-5px)
+        scale(1.03)
+        rotateX(4deg);
+
+    border-color: #42dcff;
+
+    box-shadow:
+        0 15px 30px rgba(0,0,0,0.4),
+        0 0 25px rgba(66,220,255,0.18);
+}
+
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .card,
+    .payment,
+    .orb {
+        animation: none !important;
+        transition: none !important;
+    }
+
+}
+/* १. मुख्य ब्याकग्राउन्ड अपडेट */
+body {
+    background-color: #060b13; /* Deep Digital Sapphire */
+    color: #ffffff;
+}
+
+/* २. पेमेन्ट हब र साइडबारका प्यानलहरू */
+.panel, .payment-card, .sidebar {
+    background-color: #121926; 
+    border: 1px solid #1f293d; /* कार्डका बोर्डर प्रस्ट देखिने बनाउन */
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4); /* ३D डेप्थका लागि स्याडो */
+}
+
+/* ३. बटन र एक्टिभ मेन्युलाई अझ चम्किलो बनाउन (Cyan Accent) */
+.btn, .cyan-text {
+    background-color: #00d2dc; /* अलि बढी भाइब्रेन्ट सायन */
+    box-shadow: 0 0 15px rgba(0, 210, 220, 0.3); /* हल्का ३D ग्लो */
+}

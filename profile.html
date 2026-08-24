@@ -1,0 +1,1698 @@
+<!doctype html>
+<html lang="ne">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>मेरो प्रोफाइल — Nepal Invest</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+
+/* =====================================================
+   PREMIUM INVESTOR PROFILE
+===================================================== */
+
+.profile-dashboard{
+    margin-top:28px;
+}
+
+/* HERO */
+
+.profile-hero{
+    position:relative;
+    overflow:hidden;
+    padding:30px;
+    border-radius:22px;
+    border:1px solid #28516c;
+    background:
+        radial-gradient(circle at 85% 15%,#15516b,#081523 58%);
+}
+
+.profile-hero:after{
+    content:"";
+    position:absolute;
+    width:220px;
+    height:220px;
+    border:1px solid #42dcff33;
+    border-radius:50%;
+    right:-70px;
+    top:-70px;
+    box-shadow:
+        0 0 80px #42dcff22,
+        inset 0 0 40px #42dcff11;
+}
+
+.profile-tag{
+    color:#42dcff;
+    font-size:12px;
+    font-weight:bold;
+    letter-spacing:1px;
+}
+
+.profile-hero h2{
+    font-size:32px;
+    margin:12px 0;
+}
+
+.profile-hero p{
+    color:#9db3c9;
+    line-height:1.8;
+    max-width:850px;
+}
+
+/* KPI */
+
+.profile-kpis{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:14px;
+    margin:18px 0;
+}
+
+.profile-kpi{
+    padding:20px;
+    border-radius:15px;
+    background:#0b1b2c;
+    border:1px solid #23445d;
+}
+
+.profile-kpi small{
+    color:#7892a8;
+}
+
+.profile-kpi strong{
+    display:block;
+    margin-top:9px;
+    font-size:23px;
+}
+
+.green{
+    color:#42e0a2;
+}
+
+.yellow{
+    color:#ffd166;
+}
+
+.red{
+    color:#ff7088;
+}
+
+.cyan-text{
+    color:#42dcff;
+}
+
+/* GRID */
+
+.profile-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:16px;
+}
+
+.profile-section{
+    padding:22px;
+    border-radius:17px;
+    border:1px solid #23445d;
+    background:#0a1929;
+}
+
+.profile-section h3{
+    margin-bottom:8px;
+}
+
+.section-description{
+    color:#8fa7ba;
+    font-size:13px;
+    line-height:1.7;
+    margin-bottom:17px;
+}
+
+/* PERSONA */
+
+.persona{
+    display:grid;
+    grid-template-columns:130px 1fr;
+    gap:20px;
+    align-items:center;
+}
+
+.persona-icon{
+    width:115px;
+    height:115px;
+    border-radius:25px;
+    display:grid;
+    place-items:center;
+    font-size:50px;
+    background:#0e3044;
+    border:1px solid #42dcff;
+    box-shadow:0 0 40px #42dcff22;
+}
+
+.risk-meter{
+    margin-top:14px;
+}
+
+.risk-meter-bar{
+    height:10px;
+    background:#13293a;
+    border-radius:10px;
+    overflow:hidden;
+}
+
+.risk-meter-bar span{
+    display:block;
+    width:72%;
+    height:100%;
+    background:linear-gradient(
+        90deg,
+        #42e0a2,
+        #ffd166,
+        #ff7088
+    );
+}
+
+.risk-labels{
+    display:flex;
+    justify-content:space-between;
+    color:#71899d;
+    font-size:11px;
+    margin-top:6px;
+}
+
+/* ALLOCATION */
+
+.allocation-row{
+    margin:15px 0;
+}
+
+.allocation-head{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:7px;
+}
+
+.allocation-head span:first-child{
+    color:#d4e2ed;
+}
+
+.allocation-head span:last-child{
+    color:#42dcff;
+    font-weight:bold;
+}
+
+.allocation-bar{
+    height:9px;
+    background:#12283a;
+    border-radius:10px;
+    overflow:hidden;
+}
+
+.allocation-bar span{
+    display:block;
+    height:100%;
+    background:linear-gradient(
+        90deg,
+        #42dcff,
+        #42e0a2
+    );
+}
+
+/* ACCOUNT ARCHITECTURE */
+
+.account-grid{
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:9px;
+}
+
+.account{
+    text-align:center;
+    padding:15px 8px;
+    border-radius:12px;
+    background:#0d2235;
+    border:1px solid #23455e;
+}
+
+.account .number{
+    width:35px;
+    height:35px;
+    display:grid;
+    place-items:center;
+    margin:auto;
+    border-radius:50%;
+    background:#12394e;
+    color:#42dcff;
+    font-weight:bold;
+}
+
+.account small{
+    display:block;
+    margin-top:8px;
+    color:#8ba2b5;
+}
+
+/* CAPITAL */
+
+.capital-box{
+    margin-top:18px;
+    padding:18px;
+    border-radius:14px;
+    background:#071521;
+    border:1px solid #24455e;
+}
+
+.capital-input{
+    width:100%;
+    padding:13px;
+    background:#06111d;
+    border:1px solid #294961;
+    color:white;
+    border-radius:9px;
+    margin:7px 0;
+}
+
+.result{
+    margin-top:12px;
+    padding:13px;
+    border-radius:10px;
+    background:#102c3c;
+    color:#42e0a2;
+}
+
+/* LIQUIDITY */
+
+.liquidity{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:10px;
+}
+
+.liquidity-card{
+    padding:18px;
+    text-align:center;
+    background:#0d2133;
+    border-radius:13px;
+    border:1px solid #23455d;
+}
+
+.liquidity-card strong{
+    display:block;
+    font-size:27px;
+    margin:8px 0;
+}
+
+/* GOALS */
+
+.goal{
+    padding:15px;
+    border-left:3px solid #42dcff;
+    background:#0c2031;
+    border-radius:9px;
+    margin:10px 0;
+}
+
+.goal strong{
+    display:block;
+    margin-bottom:6px;
+}
+
+/* BIAS */
+
+.bias-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+}
+
+.bias{
+    padding:16px;
+    background:#0c2031;
+    border-radius:12px;
+    border:1px solid #223f54;
+}
+
+.bias h4{
+    margin-bottom:7px;
+}
+
+.bias p{
+    color:#8fa7ba;
+    font-size:13px;
+    line-height:1.7;
+}
+
+/* TIMELINE */
+
+.timeline{
+    border-left:2px solid #28516b;
+    margin-left:8px;
+    padding-left:20px;
+}
+
+.timeline-item{
+    position:relative;
+    margin-bottom:22px;
+}
+
+.timeline-item:before{
+    content:"";
+    position:absolute;
+    width:10px;
+    height:10px;
+    border-radius:50%;
+    background:#42dcff;
+    left:-26px;
+    top:5px;
+    box-shadow:0 0 15px #42dcff;
+}
+
+.timeline-item strong{
+    color:#dceaf4;
+}
+
+.timeline-item p{
+    color:#8fa7ba;
+    font-size:13px;
+    line-height:1.7;
+    margin-top:5px;
+}
+
+/* CHECKLIST */
+
+.profile-checklist{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:9px;
+}
+
+.profile-check{
+    padding:13px;
+    border-radius:10px;
+    background:#0c2031;
+    border:1px solid #223e54;
+    color:#b4c7d6;
+}
+
+.profile-check input{
+    margin-right:8px;
+}
+
+/* SUMMARY */
+
+.summary{
+    margin-top:18px;
+    padding:23px;
+    border-radius:17px;
+    border:1px solid #2d5b75;
+    background:
+        linear-gradient(
+            135deg,
+            #0d293c,
+            #081522
+        );
+}
+
+.summary h3{
+    color:#42dcff;
+    margin-bottom:10px;
+}
+
+.summary ul{
+    padding-left:20px;
+    color:#a8bccb;
+    line-height:2;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1000px){
+
+    .profile-kpis{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .profile-grid{
+        grid-template-columns:1fr;
+    }
+
+}
+
+@media(max-width:650px){
+
+    .profile-kpis,
+    .liquidity,
+    .bias-grid,
+    .profile-checklist{
+        grid-template-columns:1fr;
+    }
+
+    .account-grid{
+        grid-template-columns:repeat(3,1fr);
+    }
+
+    .persona{
+        grid-template-columns:1fr;
+        text-align:center;
+    }
+
+    .persona-icon{
+        margin:auto;
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- =================================================
+     HEADER
+================================================= -->
+
+<header class="top">
+
+<div class="logo">
+
+NEPAL<span>INVEST</span>
+
+<small>
+3D FINTECH
+</small>
+
+</div>
+
+
+<nav>
+
+<a href="index.html">होम</a>
+
+<a href="market.html">मार्केट</a>
+
+<a href="portfolio.html">
+पोर्टफोलियो
+</a>
+
+<a href="ipo.html">
+IPO
+</a>
+
+<a href="wallet.html">
+वालेट
+</a>
+
+<a href="payments.html">
+भुक्तानी
+</a>
+
+<a href="ai.html">
+AI
+</a>
+
+</nav>
+
+
+<a class="btn" href="login.html">
+लगइन
+</a>
+
+</header>
+
+
+<main>
+
+<div class="panel">
+
+
+<span class="cyan">
+👤 मेरो प्रोफाइल
+</span>
+
+
+<h1>
+मेरो प्रोफाइल
+</h1>
+
+
+<p style="
+color:#9db3c9;
+line-height:1.8;
+">
+
+Profile, KYC र account information demo.
+
+</p>
+
+
+<div id="appArea"></div>
+
+
+<!-- =================================================
+     PREMIUM PROFILE
+================================================= -->
+
+<div class="profile-dashboard">
+
+
+<!-- HERO -->
+
+<div class="profile-hero">
+
+<div class="profile-tag">
+🇳🇵 NEPAL INVEST PREMIUM INVESTOR PROFILE
+</div>
+
+<h2>
+Balanced-Aggressive IPO Investor
+</h2>
+
+<p>
+
+तपाईंको model profile equity IPOs मा
+moderate-to-high risk appetite,
+long-term accumulation र selected
+short-term listing opportunities बीच
+balance गर्ने रणनीतिमा आधारित छ।
+
+</p>
+
+</div>
+
+
+<!-- KPIs -->
+
+<div class="profile-kpis">
+
+
+<div class="profile-kpi">
+
+<small>
+Risk Appetite
+</small>
+
+<strong class="yellow">
+Moderate–High
+</strong>
+
+</div>
+
+
+<div class="profile-kpi">
+
+<small>
+Primary Focus
+</small>
+
+<strong>
+IPO / Equity
+</strong>
+
+</div>
+
+
+<div class="profile-kpi">
+
+<small>
+Target Horizon
+</small>
+
+<strong>
+5–10+ Years
+</strong>
+
+</div>
+
+
+<div class="profile-kpi">
+
+<small>
+Liquidity Target
+</small>
+
+<strong class="cyan-text">
+30–40%
+</strong>
+
+</div>
+
+
+</div>
+
+
+<!-- =================================================
+     RISK PERSONA + ALLOCATION
+================================================= -->
+
+<div class="profile-grid">
+
+
+<div class="profile-section">
+
+<h3>
+🎯 1. Risk Tolerance & Persona
+</h3>
+
+<p class="section-description">
+
+Investor personality लाई IPO-focused
+moderate-to-high risk profile अनुसार
+परिभाषित गरिएको छ।
+
+</p>
+
+
+<div class="persona">
+
+<div class="persona-icon">
+📊
+</div>
+
+
+<div>
+
+<h2>
+Balanced Aggressive
+</h2>
+
+<p style="
+color:#91a8b9;
+line-height:1.7;
+margin-top:7px;
+">
+
+Core portfolio long-term growth का लागि,
+तर attractive IPO listing opportunities
+मा tactical position लिन सक्ने profile।
+
+</p>
+
+
+<div class="risk-meter">
+
+<div class="risk-meter-bar">
+<span></span>
+</div>
+
+<div class="risk-labels">
+
+<span>
+Low
+</span>
+
+<span>
+Moderate
+</span>
+
+<span>
+High
+</span>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+<div class="notice">
+
+<strong>Primary Behaviour:</strong>
+
+Capital preservation भन्दा long-term
+capital growth लाई प्राथमिकता, तर
+unnecessary speculation नियन्त्रण गर्ने।
+
+</div>
+
+</div>
+
+
+<!-- ALLOCATION -->
+
+<div class="profile-section">
+
+<h3>
+📊 Strategic Allocation
+</h3>
+
+<p class="section-description">
+
+Model portfolio allocation लाई sector
+concentration कम गर्ने उद्देश्यले प्रयोग गरिएको छ।
+
+</p>
+
+
+<div class="allocation-row">
+
+<div class="allocation-head">
+<span>🏦 Commercial Banks</span>
+<span>25%</span>
+</div>
+
+<div class="allocation-bar">
+<span style="width:25%"></span>
+</div>
+
+</div>
+
+
+<div class="allocation-row">
+
+<div class="allocation-head">
+<span>💧 Hydropower</span>
+<span>20%</span>
+</div>
+
+<div class="allocation-bar">
+<span style="width:20%"></span>
+</div>
+
+</div>
+
+
+<div class="allocation-row">
+
+<div class="allocation-head">
+<span>🛡️ Insurance</span>
+<span>15%</span>
+</div>
+
+<div class="allocation-bar">
+<span style="width:15%"></span>
+</div>
+
+</div>
+
+
+<div class="allocation-row">
+
+<div class="allocation-head">
+<span>🏭 Manufacturing</span>
+<span>15%</span>
+</div>
+
+<div class="allocation-bar">
+<span style="width:15%"></span>
+</div>
+
+</div>
+
+
+<div class="allocation-row">
+
+<div class="allocation-head">
+<span>🏢 Infrastructure / Investment</span>
+<span>15%</span>
+</div>
+
+<div class="allocation-bar">
+<span style="width:15%"></span>
+</div>
+
+</div>
+
+
+<div class="allocation-row">
+
+<div class="allocation-head">
+<span>💼 Microfinance / Other</span>
+<span>10%</span>
+</div>
+
+<div class="allocation-bar">
+<span style="width:10%"></span>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- =================================================
+     ACCOUNT ARCHITECTURE
+================================================= -->
+
+<div class="profile-section" style="margin-top:16px">
+
+<h3>
+👨‍👩‍👧‍👦 2. Capital & Account Architecture
+</h3>
+
+<p class="section-description">
+
+Scenario: 4–5 eligible family Demat accounts।
+हरेक account को KYC, BOID, CRN र eligibility
+independently compliant हुनुपर्छ।
+
+</p>
+
+
+<div class="account-grid">
+
+
+<div class="account">
+
+<div class="number">
+1
+</div>
+
+<small>
+Primary
+</small>
+
+</div>
+
+
+<div class="account">
+
+<div class="number">
+2
+</div>
+
+<small>
+Family
+</small>
+
+</div>
+
+
+<div class="account">
+
+<div class="number">
+3
+</div>
+
+<small>
+Family
+</small>
+
+</div>
+
+
+<div class="account">
+
+<div class="number">
+4
+</div>
+
+<small>
+Family
+</small>
+
+</div>
+
+
+<div class="account">
+
+<div class="number">
+5
+</div>
+
+<small>
+Optional
+</small>
+
+</div>
+
+
+</div>
+
+
+<div class="capital-box">
+
+<h3>
+🧮 IPO Capital Calculator
+</h3>
+
+<p class="section-description">
+
+Standard 10-kitta scenario र
+higher-quantity application scenario
+estimate गर्न।
+
+</p>
+
+
+<input
+class="capital-input"
+id="profileAccounts"
+type="number"
+value="5"
+min="1"
+placeholder="Eligible accounts"
+>
+
+
+<input
+class="capital-input"
+id="profileUnits"
+type="number"
+value="10"
+min="1"
+placeholder="Units per account"
+>
+
+
+<input
+class="capital-input"
+id="profilePrice"
+type="number"
+value="100"
+min="1"
+placeholder="Issue price"
+>
+
+
+<button
+class="btn"
+onclick="profileCapitalCalc()">
+
+Calculate
+
+</button>
+
+
+<div
+class="result"
+id="profileCapitalResult">
+
+5 accounts × 10 units × Rs.100
+= Rs.5,000 estimated application capital.
+
+</div>
+
+</div>
+
+
+<div class="notice">
+
+⚠️ Account संख्या बढाउँदैमा IPO allotment guarantee हुँदैन।
+Eligible applicants ले applicable rules अनुसार मात्र apply गर्नुपर्छ।
+Family member को account permission बिना प्रयोग नगर्नुहोस्।
+
+</div>
+
+</div>
+
+
+<!-- =================================================
+     TIME HORIZON + LIQUIDITY
+================================================= -->
+
+<div class="profile-grid" style="margin-top:16px">
+
+
+<div class="profile-section">
+
+<h3>
+⏳ 3. Time Horizon
+</h3>
+
+<div class="timeline">
+
+
+<div class="timeline-item">
+
+<strong>
+0–3 Months
+</strong>
+
+<p>
+IPO application, allotment तथा
+listing-event monitoring।
+</p>
+
+</div>
+
+
+<div class="timeline-item">
+
+<strong>
+3–12 Months
+</strong>
+
+<p>
+Fundamental review, price behaviour,
+earnings तथा sector performance tracking।
+</p>
+
+</div>
+
+
+<div class="timeline-item">
+
+<strong>
+1–3 Years
+</strong>
+
+<p>
+Medium-term growth thesis भएका
+quality holdings review गर्ने।
+</p>
+
+</div>
+
+
+<div class="timeline-item">
+
+<strong>
+5–10+ Years
+</strong>
+
+<p>
+Core compounders, quality businesses
+र dividend-oriented holdingsका लागि।
+</p>
+
+</div>
+
+
+</div>
+
+</div>
+
+
+<div class="profile-section">
+
+<h3>
+💧 Liquidity Architecture
+</h3>
+
+<p class="section-description">
+
+Upcoming IPO तथा market opportunities का लागि
+portfolio लाई पूर्ण रूपमा locked नराख्ने।
+
+</p>
+
+
+<div class="liquidity">
+
+
+<div class="liquidity-card">
+
+💵
+
+<strong>
+30–40%
+</strong>
+
+Liquid
+
+<small>
+IPO / Opportunity Cash
+</small>
+
+</div>
+
+
+<div class="liquidity-card">
+
+📈
+
+<strong>
+40–50%
+</strong>
+
+Invested
+
+<small>
+Core Growth
+</small>
+
+</div>
+
+
+<div class="liquidity-card">
+
+🛟
+
+<strong>
+10–20%
+</strong>
+
+Reserve
+
+<small>
+Emergency Buffer
+</small>
+
+</div>
+
+</div>
+
+
+<div class="notice">
+
+Liquidity percentage तपाईंको actual income,
+expenses र emergency fund अनुसार adjust गर्नुपर्छ।
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- =================================================
+     RETURNS
+================================================= -->
+
+<div class="profile-section" style="margin-top:16px">
+
+<h3>
+🎯 4. Return Expectations & Financial Goals
+</h3>
+
+<p class="section-description">
+
+Return target लाई guarantee होइन,
+planning benchmark को रूपमा प्रयोग गर्ने।
+
+</p>
+
+
+<div class="goal">
+
+<strong>
+📈 Long-Term Compounding Benchmark
+</strong>
+
+12–15% annualized nominal return लाई
+planning benchmark को रूपमा राख्न सकिन्छ;
+वास्तविक market return फरक हुन सक्छ।
+
+</div>
+
+
+<div class="goal">
+
+<strong>
+🚀 IPO Listing Gain
+</strong>
+
+Listing gain लाई guaranteed income
+नमान्ने। Attractive valuation र market
+conditions भएमा partial-profit strategy
+प्रयोग गर्ने।
+
+</div>
+
+
+<div class="goal">
+
+<strong>
+💰 Dividend Goal
+</strong>
+
+Long-term मा accumulated quality shares बाट
+gradually passive cash-flow बनाउने लक्ष्य।
+Dividend yield company-specific हुन्छ।
+
+</div>
+
+
+<div class="goal">
+
+<strong>
+🏆 Main Financial Objective
+</strong>
+
+Capital growth + diversification +
+future dividend income + liquidity
+को combination बनाउने।
+
+</div>
+
+</div>
+
+
+<!-- =================================================
+     CONSTRAINTS + BIASES
+================================================= -->
+
+<div class="profile-section" style="margin-top:16px">
+
+<h3>
+⚠️ 5. Constraints & Investor Biases
+</h3>
+
+<p class="section-description">
+
+नेपालका retail investors ले सामना गर्न सक्ने
+operational तथा behavioural issues लाई
+profile मा monitor गर्ने।
+
+</p>
+
+
+<div class="bias-grid">
+
+
+<div class="bias">
+
+<h4>
+🏦 ASBA / Bank Charges
+</h4>
+
+<p>
+
+IPO application गर्दा applicable bank/service
+charges र blocked funds को प्रभावलाई
+cash planning मा समावेश गर्ने।
+
+</p>
+
+</div>
+
+
+<div class="bias">
+
+<h4>
+⏱️ System / Settlement Delays
+</h4>
+
+<p>
+
+CDS/C-ASBA सम्बन्धी processing वा settlement
+timing लाई ध्यानमा राखेर सबै cash तुरुन्त
+available हुन्छ भनेर assume नगर्ने।
+
+</p>
+
+</div>
+
+
+<div class="bias">
+
+<h4>
+🔒 Lock-in Restrictions
+</h4>
+
+<p>
+
+Promoter तथा अन्य restricted holdings को
+applicable lock-in condition prospectus तथा
+official disclosures बाट verify गर्ने।
+
+</p>
+
+</div>
+
+
+<div class="bias">
+
+<h4>
+🧠 FOMO Bias
+</h4>
+
+<p>
+
+“सबैले किनेका छन्” भन्ने कारणले मात्र
+IPO/stock नकिन्ने। Pre-defined checklist
+प्रयोग गर्ने।
+
+</p>
+
+</div>
+
+
+<div class="bias">
+
+<h4>
+📈 Anchoring Bias
+</h4>
+
+<p>
+
+Issue price वा previous high लाई future
+fair value को automatic benchmark नमान्ने।
+
+</p>
+
+</div>
+
+
+<div class="bias">
+
+<h4>
+💥 Overconfidence
+</h4>
+
+<p>
+
+एक सफल IPO बाट अत्यधिक risk लिन सुरु नगर्ने।
+Position sizing र diversification कायम राख्ने।
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- =================================================
+     INVESTOR CHECKLIST
+================================================= -->
+
+<div class="profile-section" style="margin-top:16px">
+
+<h3>
+✅ Personal Investor Checklist
+</h3>
+
+
+<div class="profile-checklist">
+
+
+<label class="profile-check">
+<input type="checkbox">
+Emergency fund छुट्याएको छ
+</label>
+
+
+<label class="profile-check">
+<input type="checkbox">
+IPO capital budget छुट्याएको छ
+</label>
+
+
+<label class="profile-check">
+<input type="checkbox">
+Prospectus review गरेको छ
+</label>
+
+
+<label class="profile-check">
+<input type="checkbox">
+Company fundamentals check गरेको छ
+</label>
+
+
+<label class="profile-check">
+<input type="checkbox">
+Sector concentration check गरेको छ
+</label>
+
+
+<label class="profile-check">
+<input type="checkbox">
+Exit plan बनाएको छ
+</label>
+
+
+<label class="profile-check">
+<input type="checkbox">
+Lock-in conditions verify गरेको छ
+</label>
+
+
+<label class="profile-check">
+<input type="checkbox">
+Liquidity reserve कायम छ
+</label>
+
+</div>
+
+</div>
+
+
+<!-- =================================================
+     FINAL PROFILE SUMMARY
+================================================= -->
+
+<div class="summary">
+
+<h3>
+🏆 Investor Profile Summary
+</h3>
+
+
+<ul>
+
+<li>
+<strong>Persona:</strong>
+Balanced-Aggressive IPO Investor
+</li>
+
+<li>
+<strong>Risk:</strong>
+Moderate–High
+</li>
+
+<li>
+<strong>Primary Strategy:</strong>
+Diversified IPO accumulation + selective listing opportunities
+</li>
+
+<li>
+<strong>Suggested Liquid Allocation:</strong>
+30–40%
+</li>
+
+<li>
+<strong>Core Investment Horizon:</strong>
+5–10+ years
+</li>
+
+<li>
+<strong>Account Scenario:</strong>
+4–5 eligible family Demat accounts
+</li>
+
+<li>
+<strong>Capital Rule:</strong>
+Application capital र emergency liquidity अलग राख्ने
+</li>
+
+<li>
+<strong>Behavioural Rule:</strong>
+FOMO, overconfidence र concentration नियन्त्रण गर्ने
+</li>
+
+<li>
+<strong>Review Cycle:</strong>
+Quarterly financial review + annual portfolio rebalance
+</li>
+
+</ul>
+
+</div>
+
+
+<div class="notice" style="margin-top:18px">
+
+⚠️ <strong>Investment Disclaimer:</strong>
+यो Investor Profile educational planning framework हो,
+व्यक्तिगत financial advice वा guaranteed-return योजना होइन।
+IPO/NEPSE सम्बन्धी निर्णय अघि latest prospectus, audited
+financial statements, official disclosures, applicable
+CDSC/SEBON/NEPSE rules र आफ्नो व्यक्तिगत financial situation
+verify गर्नुहोस्।
+
+</div>
+
+
+</div>
+
+</div>
+
+</main>
+
+
+<script src="js/app.js"></script>
+<script src="js/profile.js"></script>
+
+
+<script>
+
+/* =====================================================
+   CAPITAL CALCULATOR
+===================================================== */
+
+function profileCapitalCalc(){
+
+    const accounts =
+    Number(
+        document.getElementById(
+            "profileAccounts"
+        ).value
+    );
+
+    const units =
+    Number(
+        document.getElementById(
+            "profileUnits"
+        ).value
+    );
+
+    const price =
+    Number(
+        document.getElementById(
+            "profilePrice"
+        ).value
+    );
+
+
+    if(
+        accounts <= 0 ||
+        units <= 0 ||
+        price <= 0
+    ){
+
+        document
+        .getElementById(
+            "profileCapitalResult"
+        )
+        .innerHTML =
+        "कृपया valid values राख्नुहोस्।";
+
+        return;
+
+    }
+
+
+    const total =
+    accounts *
+    units *
+    price;
+
+
+    document
+    .getElementById(
+        "profileCapitalResult"
+    )
+    .innerHTML =
+
+    "<strong>"+
+
+    accounts+
+
+    " accounts × "+
+
+    units+
+
+    " units × Rs."+
+
+    price.toLocaleString()+
+
+    "</strong>"+
+
+    "<br><br>"+
+
+    "Estimated capital required: "+
+
+    "<strong>Rs."+
+
+    total.toLocaleString()+
+
+    "</strong>";
+
+}
+
+
+/* =====================================================
+   SAVE CHECKLIST
+===================================================== */
+
+const profileChecks =
+document.querySelectorAll(
+    ".profile-check input"
+);
+
+
+profileChecks.forEach(
+    function(check,index){
+
+        const saved =
+        localStorage.getItem(
+            "profileCheck_"+index
+        );
+
+        if(saved==="true"){
+            check.checked=true;
+        }
+
+
+        check.addEventListener(
+            "change",
+            function(){
+
+                localStorage.setItem(
+                    "profileCheck_"+index,
+                    check.checked
+                );
+
+            }
+        );
+
+    }
+);
+
+
+/* =====================================================
+   PROFILE LOAD
+===================================================== */
+
+function loadInvestorProfile(){
+
+    const saved =
+    localStorage.getItem(
+        "nepalInvestUser"
+    );
+
+
+    if(!saved){
+        return;
+    }
+
+
+    try{
+
+        const user =
+        JSON.parse(saved);
+
+
+        const title =
+        document.querySelector(
+            ".profile-hero h2"
+        );
+
+
+        if(title){
+
+            title.innerText =
+            "Balanced-Aggressive Investor · "+
+            (user.name || "Investor");
+
+        }
+
+    }catch(error){
+
+        console.log(
+            "Profile data unavailable"
+        );
+
+    }
+
+}
+
+
+loadInvestorProfile();
+
+</script>
+
+</body>
+</html>

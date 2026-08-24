@@ -1,0 +1,1 @@
+appArea.innerHTML=`<table style="width:100%"><tr><th>Date</th><th>Description</th><th>Amount</th><th>Status</th></tr><tr><td>Today</td><td>Wallet Deposit</td><td class="green">+Rs. 10,000</td><td>सफल</td></tr><tr><td>Yesterday</td><td>Investment</td><td>-Rs. 5,000</td><td>सफल</td></tr></table>`;

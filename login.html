@@ -1,0 +1,2465 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>NEPAL INVEST — 3D FinTech</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+    
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+body{
+    font-family:Arial, sans-serif;
+    background:#06101d;
+    color:#fff;
+}
+
+button,input{
+    font:inherit;
+}
+
+button{
+    cursor:pointer;
+}
+
+a{
+    text-decoration:none;
+    color:inherit;
+}
+
+/* HEADER */
+
+header{
+    height:70px;
+    background:#081625;
+    border-bottom:1px solid #23415b;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 25px;
+    position:sticky;
+    top:0;
+    z-index:100;
+}
+
+.logo{
+    font-size:22px;
+    font-weight:bold;
+    color:#42dcff;
+}
+
+.logo span{
+    color:white;
+}
+
+.logo small{
+    display:block;
+    font-size:8px;
+    letter-spacing:3px;
+    color:#7590a8;
+}
+
+nav{
+    display:flex;
+    gap:8px;
+}
+
+nav button{
+    background:none;
+    border:0;
+    color:#9db3c8;
+    padding:10px;
+    border-radius:8px;
+}
+
+nav button:hover{
+    background:#102b45;
+    color:#45dcff;
+}
+
+.btn{
+    background:linear-gradient(135deg,#45ddff,#168fc1);
+    color:#00131d;
+    border:0;
+    border-radius:10px;
+    padding:12px 18px;
+    font-weight:bold;
+}
+
+.btn.secondary{
+    background:#10263a;
+    color:#fff;
+    border:1px solid #2b4c67;
+}
+
+/* LAYOUT */
+
+.layout{
+    display:flex;
+}
+
+.sidebar{
+    width:230px;
+    min-height:calc(100vh - 70px);
+    background:#081625;
+    border-right:1px solid #1c354d;
+    padding:18px 12px;
+    position:sticky;
+    top:70px;
+    height:calc(100vh - 70px);
+}
+
+.sidebar h4{
+    font-size:10px;
+    color:#637e96;
+    margin:15px 8px 7px;
+}
+
+.sidebar button{
+    width:100%;
+    text-align:left;
+    background:none;
+    border:0;
+    color:#9db3c8;
+    padding:11px;
+    border-radius:8px;
+    margin-bottom:3px;
+}
+
+.sidebar button:hover,
+.sidebar button.active{
+    background:#102b45;
+    color:#45dcff;
+}
+
+main{
+    flex:1;
+    padding:25px;
+    max-width:1500px;
+    margin:auto;
+}
+
+.page{
+    display:none;
+}
+
+.page.active{
+    display:block;
+}
+
+/* HERO */
+
+.hero{
+    min-height:420px;
+    border:1px solid #234a65;
+    border-radius:25px;
+    padding:40px;
+    display:grid;
+    grid-template-columns:1.1fr .9fr;
+    gap:30px;
+    background:
+        radial-gradient(circle at 80% 20%,#124663,#071322 55%);
+}
+
+.hero h1{
+    font-size:45px;
+    line-height:1.1;
+    margin:20px 0;
+}
+
+.hero h1 span{
+    color:#42e3a0;
+}
+
+.hero p{
+    color:#9db3c8;
+    line-height:1.8;
+    margin-bottom:25px;
+}
+
+.cyan{
+    color:#42dcff;
+    font-weight:bold;
+    font-size:12px;
+}
+
+/* 3D */
+
+.scene{
+    position:relative;
+    min-height:320px;
+    border-radius:25px;
+    overflow:hidden;
+    background:
+        radial-gradient(circle,#174e6b,#07111d 65%);
+    border:1px solid #2c5973;
+}
+
+.orb{
+    position:absolute;
+    left:50%;
+    top:50%;
+    transform:translate(-50%,-50%);
+    width:100px;
+    height:100px;
+    border-radius:25px;
+    display:grid;
+    place-items:center;
+    background:#12364d;
+    border:1px solid #42dcff;
+    box-shadow:0 0 50px #42dcff55;
+    font-size:40px;
+}
+
+.coin{
+    width:75px;
+    height:75px;
+    border-radius:50%;
+    position:absolute;
+    display:grid;
+    place-items:center;
+    font-size:25px;
+    font-weight:bold;
+    color:#053045;
+    background:linear-gradient(145deg,#f2ffff,#6393aa);
+    box-shadow:0 0 30px #40dcff66;
+    animation:float 4s infinite ease-in-out;
+}
+
+.coin1{
+    top:18%;
+    left:15%;
+}
+
+.coin2{
+    right:15%;
+    top:38%;
+    animation-delay:1s;
+}
+
+.coin3{
+    bottom:12%;
+    left:40%;
+    animation-delay:2s;
+}
+
+@keyframes float{
+    50%{
+        transform:translateY(-20px) rotate(8deg);
+    }
+}
+
+/* CARDS */
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:15px;
+    margin:20px 0;
+}
+
+.card,
+.panel{
+    background:#0b1b2c;
+    border:1px solid #203d57;
+    border-radius:17px;
+    padding:20px;
+}
+
+.card small{
+    color:#7e98ae;
+}
+
+.card strong{
+    display:block;
+    font-size:23px;
+    margin:10px 0;
+}
+
+.green{
+    color:#40e0a0!important;
+}
+
+.red{
+    color:#ff7188!important;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:15px;
+}
+
+.two{
+    display:grid;
+    grid-template-columns:2fr 1fr;
+    gap:15px;
+}
+
+/* INPUT */
+
+.input{
+    width:100%;
+    padding:14px;
+    margin:7px 0;
+    border-radius:10px;
+    border:1px solid #294963;
+    background:#06111e;
+    color:#fff;
+    outline:none;
+}
+
+.input:focus{
+    border-color:#42dcff;
+}
+
+/* TABLE */
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th,td{
+    text-align:left;
+    padding:13px;
+    border-bottom:1px solid #20374c;
+    font-size:13px;
+}
+
+th{
+    color:#7893aa;
+}
+
+/* QUICK */
+
+.quick{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+}
+
+.quick button{
+    min-height:90px;
+    background:#0c2136;
+    border:1px solid #244660;
+    border-radius:12px;
+    color:#fff;
+}
+
+.quick button:hover{
+    border-color:#42dcff;
+}
+
+/* PAYMENT */
+
+.payment{
+    transition:.2s;
+}
+
+.payment:hover{
+    transform:translateY(-4px);
+    border-color:#42dcff;
+}
+
+/* STATUS */
+
+.status{
+    display:none;
+    padding:12px;
+    margin-top:12px;
+    border-radius:10px;
+    font-size:13px;
+}
+
+.status.show{
+    display:block;
+}
+
+.status.success{
+    background:#0a3528;
+    color:#63e8b7;
+    border:1px solid #27c993;
+}
+
+.status.error{
+    background:#35151d;
+    color:#ff8da0;
+    border:1px solid #e95e77;
+}
+
+/* CHAT */
+
+.chat{
+    height:330px;
+    overflow:auto;
+    background:#06111e;
+    padding:15px;
+    border-radius:12px;
+}
+
+.message{
+    background:#102c45;
+    padding:11px;
+    margin:8px 0;
+    border-radius:10px;
+}
+
+.message.me{
+    background:#123c35;
+    margin-left:25%;
+}
+
+/* MODAL */
+
+.modal{
+    position:fixed;
+    inset:0;
+    background:#000b;
+    display:none;
+    align-items:center;
+    justify-content:center;
+    z-index:500;
+    padding:20px;
+}
+
+.modal.show{
+    display:flex;
+}
+
+.modal-box{
+    width:450px;
+    max-width:100%;
+    background:#0b1b2c;
+    border:1px solid #2c526e;
+    border-radius:20px;
+    padding:25px;
+}
+
+.close{
+    float:right;
+    background:none;
+    border:0;
+    color:white;
+    font-size:25px;
+}
+
+/* NOTICE */
+
+.notice{
+    margin-top:15px;
+    padding:13px;
+    border-radius:10px;
+    background:#102235;
+    border:1px solid #24455f;
+    color:#9db3c8;
+    font-size:12px;
+    line-height:1.6;
+}
+
+/* MOBILE */
+
+@media(max-width:1100px){
+
+    .sidebar{
+        display:none;
+    }
+
+    nav{
+        display:none;
+    }
+
+    .hero{
+        grid-template-columns:1fr;
+    }
+
+    .cards{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .two{
+        grid-template-columns:1fr;
+    }
+}
+
+@media(max-width:600px){
+
+    main{
+        padding:14px;
+    }
+
+    .hero{
+        padding:23px;
+    }
+
+    .hero h1{
+        font-size:32px;
+    }
+
+    .cards,
+    .grid{
+        grid-template-columns:1fr;
+    }
+
+    header{
+        padding:0 12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">
+    NEPAL<span>INVEST</span>
+    <small>3D FINTECH</small>
+</div>
+
+<nav>
+    <button onclick="showPage('home')">होम</button>
+    <button onclick="showPage('market')">मार्केट</button>
+    <button onclick="showPage('portfolio')">पोर्टफोलियो</button>
+    <button onclick="showPage('ipo')">IPO</button>
+    <button onclick="showPage('wallet')">वालेट</button>
+    <button onclick="showPage('payments')">भुक्तानी</button>
+    <button onclick="showPage('ai')">AI</button>
+</nav>
+
+<button class="btn" onclick="showPage('login')">
+    लगइन
+</button>
+
+</header>
+
+
+<div class="layout">
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar">
+
+<h4>मुख्य</h4>
+
+<button onclick="showPage('home')">🏠 ड्यासबोर्ड</button>
+<button onclick="showPage('market')">📈 मार्केट</button>
+<button onclick="showPage('portfolio')">💼 पोर्टफोलियो</button>
+<button onclick="showPage('watchlist')">⭐ वाचलिस्ट</button>
+<button onclick="showPage('ipo')">🚀 IPO</button>
+
+<h4>पैसा</h4>
+
+<button onclick="showPage('wallet')">💰 वालेट</button>
+<button onclick="showPage('payments')">💳 भुक्तानी</button>
+<button onclick="showPage('transactions')">🧾 लेनदेन</button>
+<button onclick="showPage('calculator')">🧮 क्याल्कुलेटर</button>
+
+<h4>सहयोग</h4>
+
+<button onclick="showPage('ai')">🤖 AI सहायक</button>
+<button onclick="showPage('notifications')">🔔 सूचना</button>
+<button onclick="showPage('profile')">👤 प्रोफाइल</button>
+<button onclick="showPage('settings')">⚙️ सेटिङ</button>
+<button onclick="showPage('help')">❓ Help Center</button>
+
+<h4>ACCOUNT</h4>
+
+<button onclick="showPage('login')">🔐 Login</button>
+<button onclick="showPage('register')">📝 Register</button>
+<button onclick="logout()">🚪 Logout</button>
+
+</aside>
+
+
+<main>
+
+<!-- HOME -->
+
+<section id="home" class="page active">
+
+<div class="hero">
+
+<div>
+
+<span class="cyan">
+नेपालको स्मार्ट डिजिटल लगानी प्लेटफर्म
+</span>
+
+<h1>
+लगानी, भुक्तानी र वित्तीय व्यवस्थापन
+<span>एउटै ठाउँमा।</span>
+</h1>
+
+<p>
+NEPSE, IPO, Portfolio, Wallet,
+eSewa, Khalti, Fonepay, Bank Transfer
+र AI Assistant सहितको premium fintech platform।
+</p>
+
+<button class="btn"
+onclick="showPage('market')">
+मार्केट हेर्नुहोस्
+</button>
+
+<button class="btn secondary"
+onclick="showPage('register')">
+Account बनाउनुहोस्
+</button>
+
+</div>
+
+
+<div class="scene">
+
+<div class="coin coin1">रु</div>
+<div class="coin coin2">रु</div>
+<div class="coin coin3">रु</div>
+
+<div class="orb">
+↗
+</div>
+
+</div>
+
+</div>
+
+
+<div class="cards">
+
+<div class="card">
+<small>कुल सम्पत्ति</small>
+<strong>Rs. 8,45,250</strong>
+<span class="green">+7.21%</span>
+</div>
+
+<div class="card">
+<small>कुल लगानी</small>
+<strong>Rs. 5,20,000</strong>
+</div>
+
+<div class="card">
+<small>आजको नाफा</small>
+<strong class="green">
++Rs. 8,450
+</strong>
+</div>
+
+<div class="card">
+<small>NEPSE Index</small>
+<strong>
+2,845.73
+</strong>
+<span class="green">
+▲ 1.42%
+</span>
+</div>
+
+</div>
+
+
+<div class="two">
+
+<div class="panel">
+
+<h2>
+Portfolio Growth
+</h2>
+
+<canvas id="growthChart"></canvas>
+
+</div>
+
+
+<div class="panel">
+
+<h2>
+छिटो काम
+</h2>
+
+<div class="quick">
+
+<button onclick="showPage('payments')">
+💳<br>भुक्तानी
+</button>
+
+<button onclick="showPage('wallet')">
+➕<br>Deposit
+</button>
+
+<button onclick="showPage('ipo')">
+🚀<br>IPO
+</button>
+
+<button onclick="showPage('ai')">
+🤖<br>AI
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="notice">
+⚡ Demo Mode — वास्तविक payment, bank र stock transaction
+चलाउन official API र secure backend आवश्यक हुन्छ।
+</div>
+
+</section>
+
+
+<!-- MARKET -->
+
+<section id="market" class="page">
+
+<div class="panel">
+
+<span class="cyan">
+📈 NEPSE MARKET
+</span>
+
+<h1>मार्केट</h1>
+
+<input
+class="input"
+id="stockSearch"
+placeholder="Company खोज्नुहोस्..."
+oninput="renderStocks()"
+>
+
+<table>
+
+<thead>
+
+<tr>
+<th>Symbol</th>
+<th>LTP</th>
+<th>Change</th>
+<th>Action</th>
+</tr>
+
+</thead>
+
+<tbody id="stocks">
+</tbody>
+
+</table>
+
+</div>
+
+</section>
+
+
+<!-- PORTFOLIO -->
+
+<section id="portfolio" class="page">
+
+<div class="panel">
+
+<span class="cyan">
+💼 PORTFOLIO
+</span>
+
+<h1>मेरो लगानी</h1>
+
+<div class="cards">
+
+<div class="card">
+<small>Investment</small>
+<strong>Rs. 5,20,000</strong>
+</div>
+
+<div class="card">
+<small>Current Value</small>
+<strong>Rs. 5,85,250</strong>
+</div>
+
+<div class="card">
+<small>Profit</small>
+<strong class="green">
++Rs. 65,250
+</strong>
+</div>
+
+<div class="card">
+<small>Return</small>
+<strong class="green">
++12.55%
+</strong>
+</div>
+
+</div>
+
+
+<table>
+
+<tr>
+<th>Company</th>
+<th>Units</th>
+<th>Avg Buy</th>
+<th>Current</th>
+<th>P/L</th>
+</tr>
+
+<tr>
+<td>NABIL</td>
+<td>100</td>
+<td>510</td>
+<td>542</td>
+<td class="green">+3,200</td>
+</tr>
+
+<tr>
+<td>NTC</td>
+<td>50</td>
+<td>875</td>
+<td>910</td>
+<td class="green">+1,750</td>
+</tr>
+
+<tr>
+<td>HIDCL</td>
+<td>200</td>
+<td>240</td>
+<td>265</td>
+<td class="green">+5,000</td>
+</tr>
+
+</table>
+
+</div>
+
+</section>
+
+
+<!-- IPO -->
+
+<section id="ipo" class="page">
+
+<div class="panel">
+
+<span class="cyan">
+🚀 IPO CENTER
+</span>
+
+<h1>IPO</h1>
+
+<div class="cards">
+
+<div class="card">
+<small>Upcoming</small>
+<strong>3 IPO</strong>
+</div>
+
+<div class="card">
+<small>Open</small>
+<strong>1 IPO</strong>
+</div>
+
+<div class="card">
+<small>Applied</small>
+<strong>5</strong>
+</div>
+
+<div class="card">
+<small>Allotted</small>
+<strong>3</strong>
+</div>
+
+</div>
+
+
+<div class="panel">
+
+<h2>IPO Application</h2>
+
+<input class="input"
+placeholder="BOID"
+id="boid">
+
+<input class="input"
+placeholder="CRN"
+id="crn">
+
+<input class="input"
+type="number"
+placeholder="Quantity"
+id="ipoQty">
+
+<button class="btn"
+onclick="applyIPO()">
+IPO Apply
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- WALLET -->
+
+<section id="wallet" class="page">
+
+<div class="panel">
+
+<span class="cyan">
+💰 DIGITAL WALLET
+</span>
+
+<h1>वालेट</h1>
+
+<div class="cards">
+
+<div class="card">
+<small>Available Balance</small>
+<strong>Rs. 85,500</strong>
+</div>
+
+<div class="card">
+<small>Invested</small>
+<strong>Rs. 4,50,000</strong>
+</div>
+
+<div class="card">
+<small>Total Assets</small>
+<strong>Rs. 5,35,500</strong>
+</div>
+
+</div>
+
+<button class="btn"
+onclick="openModal('Deposit','Deposit demo screen खुल्यो।')">
+➕ पैसा थप्नुहोस्
+</button>
+
+<button class="btn secondary"
+onclick="openModal('Withdraw','Withdraw demo screen खुल्यो।')">
+पैसा निकाल्नुहोस्
+</button>
+
+</div>
+
+</section>
+
+
+<!-- PAYMENTS -->
+
+<section id="payments" class="page">
+
+<div class="panel">
+
+<span class="cyan">
+💳 PAYMENT HUB
+</span>
+
+<h1>भुक्तानी</h1>
+
+
+<div class="grid">
+
+<div class="card payment"
+onclick="payment('eSewa')">
+<h2>eSewa</h2>
+<small>eSewa Payment</small>
+</div>
+
+<div class="card payment"
+onclick="payment('Khalti')">
+<h2>Khalti</h2>
+<small>Khalti Payment</small>
+</div>
+
+<div class="card payment"
+onclick="payment('Fonepay')">
+<h2>Fonepay</h2>
+<small>Fonepay Payment</small>
+</div>
+
+<div class="card payment"
+onclick="payment('ConnectIPS')">
+<h2>ConnectIPS</h2>
+<small>Bank Payment</small>
+</div>
+
+<div class="card payment"
+onclick="payment('Bank Transfer')">
+<h2>🏦 Bank</h2>
+<small>Bank Transfer</small>
+</div>
+
+<div class="card payment"
+onclick="payment('Mobile Banking')">
+<h2>📱 Mobile</h2>
+<small>Mobile Banking</small>
+</div>
+
+</div>
+
+
+<div class="panel">
+
+<h2>
+Payment
+</h2>
+
+<input
+class="input"
+id="receiver"
+placeholder="Receiver / Account"
+>
+
+<input
+class="input"
+id="amount"
+type="number"
+placeholder="Amount"
+>
+
+<button
+class="btn"
+onclick="confirmPayment()">
+Confirm Payment
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- TRANSACTIONS -->
+
+<section id="transactions" class="page">
+
+<div class="panel">
+
+<span class="cyan">
+🧾 TRANSACTIONS
+</span>
+
+<h1>लेनदेन</h1>
+
+<table>
+
+<tr>
+<th>Date</th>
+<th>Description</th>
+<th>Amount</th>
+<th>Status</th>
+</tr>
+
+<tr>
+<td>Today</td>
+<td>Wallet Deposit</td>
+<td class="green">+Rs.10,000</td>
+<td>सफल</td>
+</tr>
+
+<tr>
+<td>Yesterday</td>
+<td>Investment</td>
+<td>-Rs.5,000</td>
+<td>सफल</td>
+</tr>
+
+<tr>
+<td>Aug 20</td>
+<td>Payment</td>
+<td>-Rs.1,200</td>
+<td>सफल</td>
+</tr>
+
+</table>
+
+</div>
+
+</section>
+
+
+<!-- AI -->
+
+<section id="ai" class="page">
+
+<div class="panel">
+
+<span class="cyan">
+🤖 NEPAL INVEST AI
+</span>
+
+<h1>
+AI Financial Assistant
+</h1>
+
+<div
+id="chat"
+class="chat">
+
+<div class="message">
+
+🤖 नमस्कार!
+NEPSE, IPO, portfolio वा investment
+education बारे सोध्नुहोस्।
+
+</div>
+
+</div>
+
+
+<input
+id="aiInput"
+class="input"
+placeholder="तपाईंको प्रश्न..."
+>
+
+<button
+class="btn"
+onclick="askAI()">
+Send
+</button>
+
+</div>
+
+</section>
+
+
+<!-- WATCHLIST -->
+
+<section id="watchlist" class="page">
+
+<div class="panel">
+
+<span class="cyan">
+⭐ WATCHLIST
+</span>
+
+<h1>
+मेरो वाचलिस्ट
+</h1>
+
+<div
+id="watchCards"
+class="grid">
+</div>
+
+</div>
+
+</section>
+
+
+<!-- CALCULATOR -->
+
+<section id="calculator" class="page">
+
+<div class="panel">
+
+<span class="cyan">
+🧮 CALCULATOR
+</span>
+
+<h1>
+Investment Calculator
+</h1>
+
+<input
+class="input"
+id="calcAmount"
+type="number"
+placeholder="लगानी रकम"
+>
+
+<input
+class="input"
+id="calcRate"
+type="number"
+placeholder="वार्षिक Return %"
+>
+
+<input
+class="input"
+id="calcYears"
+type="number"
+placeholder="समय (वर्ष)"
+>
+
+<button
+class="btn"
+onclick="calculate()">
+Calculate
+</button>
+
+<h2 id="calcResult"></h2>
+
+</div>
+
+</section>
+
+
+<!-- NOTIFICATION -->
+
+<section id="notifications" class="page">
+
+<div class="panel">
+
+<span class="cyan">
+🔔 NOTIFICATIONS
+</span>
+
+<h1>
+सूचना
+</h1>
+
+<div class="card">
+🚀 नयाँ IPO application खुल्यो
+</div>
+
+<br>
+
+<div class="card">
+📈 NABIL price alert trigger भयो
+</div>
+
+<br>
+
+<div class="card">
+💳 Payment transaction update
+</div>
+
+<br>
+
+<div class="card">
+🔐 Security notification
+</div>
+
+</div>
+
+</section>
+
+
+<!-- PROFILE -->
+
+<section id="profile" class="page">
+
+<div class="panel">
+
+<span class="cyan">
+👤 PROFILE
+</span>
+
+<h1>
+मेरो प्रोफाइल
+</h1>
+
+<div class="card">
+
+<h2 id="profileName">
+Demo Investor
+</h2>
+
+<p id="profileEmail">
+demo@example.com
+</p>
+
+</div>
+
+
+<div class="panel">
+
+<h2>KYC</h2>
+
+<input
+class="input"
+placeholder="पूरा नाम"
+>
+
+<input
+class="input"
+placeholder="Citizenship Number"
+>
+
+<input
+class="input"
+placeholder="PAN Number"
+>
+
+<button
+class="btn"
+onclick="demo('KYC')">
+KYC Submit
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- SETTINGS -->
+
+<section id="settings" class="page">
+
+<div class="panel">
+
+<span class="cyan">
+⚙️ SETTINGS
+</span>
+
+<h1>
+सेटिङ
+</h1>
+
+<div class="grid">
+
+<div class="card">
+<h2>🌙 Appearance</h2>
+<button class="btn" onclick="demo('Dark Mode')">
+Dark Mode
+</button>
+</div>
+
+<div class="card">
+<h2>🌐 Language</h2>
+<button class="btn" onclick="demo('Language')">
+नेपाली / English
+</button>
+</div>
+
+<div class="card">
+<h2>🔐 Security</h2>
+<button class="btn" onclick="demo('2FA')">
+Enable 2FA
+</button>
+</div>
+
+<div class="card">
+<h2>🔔 Notification</h2>
+<button class="btn" onclick="demo('Notification')">
+Manage
+</button>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- HELP -->
+
+<section id="help" class="page">
+
+<div class="panel">
+
+<span class="cyan">
+❓ HELP CENTER
+</span>
+
+<h1>
+मद्दत केन्द्र
+</h1>
+
+<div class="grid">
+
+<div class="card">
+<h2>👤 Account</h2>
+<p>Login/Register सम्बन्धी सहायता</p>
+</div>
+
+<div class="card">
+<h2>💳 Payment</h2>
+<p>Payment सम्बन्धी सहायता</p>
+</div>
+
+<div class="card">
+<h2>🚀 IPO</h2>
+<p>IPO application सहायता</p>
+</div>
+
+<div class="card">
+<h2>🔐 Security</h2>
+<p>Password र 2FA सहायता</p>
+</div>
+
+</div>
+
+<button
+class="btn"
+onclick="showPage('ai')">
+🤖 AI Help
+</button>
+
+</div>
+
+</section>
+
+
+<!-- LOGIN -->
+
+<section id="login" class="page">
+
+<div
+class="panel"
+style="max-width:500px;margin:auto">
+
+<div style="text-align:center">
+
+<div style="font-size:50px">
+🔐
+</div>
+
+<h1>
+Secure Login
+</h1>
+
+<p>
+आफ्नो account मा login गर्नुहोस्।
+</p>
+
+</div>
+
+
+<input
+class="input"
+id="loginUser"
+placeholder="Email / Mobile"
+>
+
+<input
+class="input"
+id="loginPassword"
+type="password"
+placeholder="Password"
+>
+
+
+<label>
+<input
+type="checkbox"
+id="remember">
+ मलाई सम्झनुहोस्
+</label>
+
+<br><br>
+
+
+<button
+class="btn"
+style="width:100%"
+onclick="login()">
+🔐 Login
+</button>
+
+
+<button
+class="btn secondary"
+style="width:100%;margin-top:10px"
+onclick="forgotPassword()">
+Password बिर्सनुभयो?
+</button>
+
+
+<p style="text-align:center;margin-top:20px">
+
+Account छैन?
+
+<a
+href="#"
+onclick="showPage('register')"
+style="color:#42dcff">
+Register गर्नुहोस्
+</a>
+
+</p>
+
+
+<div
+id="loginStatus"
+class="status">
+</div>
+
+</div>
+
+</section>
+
+
+<!-- REGISTER -->
+
+<section id="register" class="page">
+
+<div
+class="panel"
+style="max-width:520px;margin:auto">
+
+<div style="text-align:center">
+
+<div style="font-size:50px">
+📝
+</div>
+
+<h1>
+नयाँ Account
+</h1>
+
+<p>
+Nepal Invest मा account बनाउनुहोस्।
+</p>
+
+</div>
+
+
+<input
+class="input"
+id="regName"
+placeholder="पूरा नाम"
+>
+
+<input
+class="input"
+id="regMobile"
+placeholder="Mobile Number"
+>
+
+<input
+class="input"
+id="regEmail"
+type="email"
+placeholder="Email"
+>
+
+<input
+class="input"
+id="regPassword"
+type="password"
+placeholder="Password"
+>
+
+<input
+class="input"
+id="regConfirm"
+type="password"
+placeholder="Confirm Password"
+>
+
+
+<label>
+
+<input
+type="checkbox"
+id="terms">
+
+ मैले Terms & Privacy स्वीकार गर्दछु।
+
+</label>
+
+<br><br>
+
+
+<button
+class="btn"
+style="width:100%"
+onclick="registerUser()">
+🚀 Account बनाउनुहोस्
+</button>
+
+
+<p style="text-align:center;margin-top:20px">
+
+पहिले नै account छ?
+
+<a
+href="#"
+onclick="showPage('login')"
+style="color:#42dcff">
+Login
+</a>
+
+</p>
+
+
+<div
+id="registerStatus"
+class="status">
+</div>
+
+</div>
+
+</section>
+
+</main>
+
+</div>
+
+
+<!-- MODAL -->
+
+<div
+id="modal"
+class="modal">
+
+<div class="modal-box">
+
+<button
+class="close"
+onclick="closeModal()">
+×
+</button>
+
+<h2 id="modalTitle">
+Notification
+</h2>
+
+<br>
+
+<p
+id="modalText">
+</p>
+
+<br>
+
+<button
+class="btn"
+onclick="closeModal()">
+ठीक छ
+</button>
+
+</div>
+
+</div>
+
+
+<script>
+
+/* =========================
+   PAGE NAVIGATION
+========================= */
+
+function showPage(page){
+
+    document
+    .querySelectorAll(".page")
+    .forEach(function(item){
+
+        item.classList.remove("active");
+
+    });
+
+    const target =
+    document.getElementById(page);
+
+    if(target){
+
+        target.classList.add("active");
+
+        window.scrollTo({
+            top:0,
+            behavior:"smooth"
+        });
+
+    }
+
+}
+
+
+/* =========================
+   MODAL
+========================= */
+
+function openModal(title,text){
+
+    document
+    .getElementById("modalTitle")
+    .innerText=title;
+
+    document
+    .getElementById("modalText")
+    .innerText=text;
+
+    document
+    .getElementById("modal")
+    .classList.add("show");
+
+}
+
+
+function closeModal(){
+
+    document
+    .getElementById("modal")
+    .classList.remove("show");
+
+}
+
+
+function demo(name){
+
+    openModal(
+        name,
+        "यो feature अहिले Demo Mode मा चलिरहेको छ। वास्तविक सेवा जोड्न official API र secure backend आवश्यक हुन्छ।"
+    );
+
+}
+
+
+/* =========================
+   MARKET
+========================= */
+
+const stocks=[
+
+    ["NABIL","542","+2.31%"],
+    ["NTC","910","-0.42%"],
+    ["HIDCL","265","+3.12%"],
+    ["SHIVM","478","+1.84%"],
+    ["CHCL","635","-1.15%"],
+    ["SCB","498","+0.72%"]
+
+];
+
+
+function renderStocks(){
+
+    const search =
+    document
+    .getElementById("stockSearch")
+    .value
+    .toUpperCase();
+
+    const table =
+    document.getElementById("stocks");
+
+    table.innerHTML="";
+
+    stocks
+    .filter(function(stock){
+
+        return stock[0].includes(search);
+
+    })
+    .forEach(function(stock){
+
+        const tr =
+        document.createElement("tr");
+
+        tr.innerHTML=`
+
+        <td>${stock[0]}</td>
+
+        <td>
+        Rs. ${stock[1]}
+        </td>
+
+        <td class="${stock[2][0]==='+'?'green':'red'}">
+        ${stock[2]}
+        </td>
+
+        <td>
+
+        <button
+        class="btn"
+        onclick="addWatch('${stock[0]}')">
+        ⭐
+        </button>
+
+        </td>
+
+        `;
+
+        table.appendChild(tr);
+
+    });
+
+}
+
+
+/* =========================
+   WATCHLIST
+========================= */
+
+function addWatch(symbol){
+
+    localStorage.setItem(
+        "watch_"+symbol,
+        "1"
+    );
+
+    openModal(
+        "Watchlist",
+        symbol+" वाचलिस्टमा थपियो।"
+    );
+
+}
+
+
+function renderWatch(){
+
+    const box =
+    document.getElementById("watchCards");
+
+    box.innerHTML="";
+
+    stocks.forEach(function(stock){
+
+        const div =
+        document.createElement("div");
+
+        div.className="card";
+
+        div.innerHTML=`
+
+        <h2>${stock[0]}</h2>
+
+        <p>
+        Rs. ${stock[1]}
+        </p>
+
+        <p class="${stock[2][0]==='+'?'green':'red'}">
+        ${stock[2]}
+        </p>
+
+        <br>
+
+        <button
+        class="btn"
+        onclick="addWatch('${stock[0]}')">
+        Price Alert
+        </button>
+
+        `;
+
+        box.appendChild(div);
+
+    });
+
+}
+
+
+/* =========================
+   PAYMENTS
+========================= */
+
+function payment(method){
+
+    openModal(
+        method,
+        method+
+        " payment screen तयार छ।"+
+        "\n\n"+
+        "यो Demo Mode हो। वास्तविक payment गर्न official merchant API आवश्यक हुन्छ।"
+    );
+
+}
+
+
+function confirmPayment(){
+
+    const receiver =
+    document.getElementById("receiver").value;
+
+    const amount =
+    document.getElementById("amount").value;
+
+    if(!receiver || !amount){
+
+        openModal(
+            "Payment",
+            "Receiver र Amount भर्नुहोस्।"
+        );
+
+        return;
+
+    }
+
+    openModal(
+        "Payment Confirmation",
+
+        "Receiver: "+receiver+
+        "\nAmount: Rs. "+amount+
+        "\n\nDemo transaction मात्र हो।"
+    );
+
+}
+
+
+/* =========================
+   IPO
+========================= */
+
+function applyIPO(){
+
+    const boid =
+    document.getElementById("boid").value;
+
+    const crn =
+    document.getElementById("crn").value;
+
+    const qty =
+    document.getElementById("ipoQty").value;
+
+    if(!boid || !crn || !qty){
+
+        openModal(
+            "IPO",
+            "BOID, CRN र Quantity भर्नुहोस्।"
+        );
+
+        return;
+
+    }
+
+    openModal(
+        "IPO Application",
+        "Demo IPO application सफलतापूर्वक तयार भयो।"
+    );
+
+}
+
+
+/* =========================
+   AI
+========================= */
+
+function askAI(){
+
+    const input =
+    document.getElementById("aiInput");
+
+    const chat =
+    document.getElementById("chat");
+
+    if(!input.value){
+
+        return;
+
+    }
+
+
+    chat.innerHTML+=`
+
+    <div class="message me">
+    👤 ${input.value}
+    </div>
+
+    <div class="message">
+    🤖 यो Demo AI Assistant हो।
+    म IPO, NEPSE, portfolio,
+    investment concepts र wallet
+    सम्बन्धी सामान्य जानकारी दिन सक्छु।
+    निश्चित profit को guarantee गर्दिनँ।
+    </div>
+
+    `;
+
+
+    input.value="";
+
+    chat.scrollTop =
+    chat.scrollHeight;
+
+}
+
+
+/* =========================
+   CALCULATOR
+========================= */
+
+function calculate(){
+
+    const amount =
+    Number(
+        document.getElementById("calcAmount").value
+    );
+
+    const rate =
+    Number(
+        document.getElementById("calcRate").value
+    );
+
+    const years =
+    Number(
+        document.getElementById("calcYears").value
+    );
+
+
+    if(!amount || !rate || !years){
+
+        openModal(
+            "Calculator",
+            "सबै value भर्नुहोस्।"
+        );
+
+        return;
+
+    }
+
+
+    const result =
+    amount *
+    Math.pow(
+        1+rate/100,
+        years
+    );
+
+
+    document
+    .getElementById("calcResult")
+    .innerHTML=
+
+    "Estimated Future Value: " +
+
+    "<span class='green'>" +
+
+    "Rs. "+result.toFixed(2)
+
+    +"</span>";
+
+}
+
+
+/* =========================
+   REGISTER
+========================= */
+
+function registerUser(){
+
+    const name =
+    document.getElementById("regName")
+    .value.trim();
+
+    const mobile =
+    document.getElementById("regMobile")
+    .value.trim();
+
+    const email =
+    document.getElementById("regEmail")
+    .value.trim();
+
+    const password =
+    document.getElementById("regPassword")
+    .value;
+
+    const confirm =
+    document.getElementById("regConfirm")
+    .value;
+
+    const terms =
+    document.getElementById("terms")
+    .checked;
+
+
+    const status =
+    document.getElementById("registerStatus");
+
+
+    if(
+        !name ||
+        !mobile ||
+        !email ||
+        !password ||
+        !confirm
+    ){
+
+        status.className=
+        "status show error";
+
+        status.innerText=
+        "कृपया सबै field भर्नुहोस्।";
+
+        return;
+
+    }
+
+
+    if(!/^[0-9]{10}$/.test(mobile)){
+
+        status.className=
+        "status show error";
+
+        status.innerText=
+        "Mobile Number 10 अंकको हुनुपर्छ।";
+
+        return;
+
+    }
+
+
+    if(password.length<6){
+
+        status.className=
+        "status show error";
+
+        status.innerText=
+        "Password कम्तीमा 6 characters हुनुपर्छ।";
+
+        return;
+
+    }
+
+
+    if(password!==confirm){
+
+        status.className=
+        "status show error";
+
+        status.innerText=
+        "Password मिलेन।";
+
+        return;
+
+    }
+
+
+    if(!terms){
+
+        status.className=
+        "status show error";
+
+        status.innerText=
+        "Terms स्वीकार गर्नुहोस्।";
+
+        return;
+
+    }
+
+
+    const user={
+
+        name:name,
+
+        mobile:mobile,
+
+        email:email,
+
+        password:password
+
+    };
+
+
+    localStorage.setItem(
+        "nepalInvestUser",
+        JSON.stringify(user)
+    );
+
+
+    status.className=
+    "status show success";
+
+    status.innerText=
+    "✅ Account सफल भयो! Login page मा जाँदैछ...";
+
+
+    setTimeout(function(){
+
+        showPage("login");
+
+    },1000);
+
+}
+
+
+/* =========================
+   LOGIN
+========================= */
+
+function login(){
+
+    const username =
+    document
+    .getElementById("loginUser")
+    .value.trim();
+
+    const password =
+    document
+    .getElementById("loginPassword")
+    .value;
+
+
+    const status =
+    document
+    .getElementById("loginStatus");
+
+
+    if(!username || !password){
+
+        status.className=
+        "status show error";
+
+        status.innerText=
+        "Email/Mobile र Password भर्नुहोस्।";
+
+        return;
+
+    }
+
+
+    const saved =
+    localStorage.getItem(
+        "nepalInvestUser"
+    );
+
+
+    if(!saved){
+
+        status.className=
+        "status show error";
+
+        status.innerText=
+        "Account भेटिएन। पहिले Register गर्नुहोस्।";
+
+        return;
+
+    }
+
+
+    const user =
+    JSON.parse(saved);
+
+
+    if(
+        username!==user.email &&
+        username!==user.mobile
+    ){
+
+        status.className=
+        "status show error";
+
+        status.innerText=
+        "Email/Mobile गलत छ।";
+
+        return;
+
+    }
+
+
+    if(password!==user.password){
+
+        status.className=
+        "status show error";
+
+        status.innerText=
+        "Password गलत छ।";
+
+        return;
+
+    }
+
+
+    localStorage.setItem(
+        "nepalInvestLoggedIn",
+        "true"
+    );
+
+
+    status.className=
+    "status show success";
+
+    status.innerText=
+    "✅ Login सफल भयो!";
+
+
+    setTimeout(function(){
+
+        showPage("home");
+
+        loadProfile();
+
+    },700);
+
+}
+
+
+/* =========================
+   LOGOUT
+========================= */
+
+function logout(){
+
+    localStorage.removeItem(
+        "nepalInvestLoggedIn"
+    );
+
+    openModal(
+        "Logout",
+        "तपाईं सफलतापूर्वक Logout हुनुभयो।"
+    );
+
+}
+
+
+/* =========================
+   FORGOT PASSWORD
+========================= */
+
+function forgotPassword(){
+
+    const value =
+    prompt(
+        "Email वा Mobile Number लेख्नुहोस्:"
+    );
+
+
+    if(value){
+
+        openModal(
+            "Password Reset",
+            "Demo Mode मा reset प्रक्रिया सुरु भयो।"
+        );
+
+    }
+
+}
+
+
+/* =========================
+   PROFILE
+========================= */
+
+function loadProfile(){
+
+    const saved =
+    localStorage.getItem(
+        "nepalInvestUser"
+    );
+
+
+    if(!saved){
+
+        return;
+
+    }
+
+
+    const user =
+    JSON.parse(saved);
+
+
+    document
+    .getElementById("profileName")
+    .innerText=
+    user.name;
+
+
+    document
+    .getElementById("profileEmail")
+    .innerText=
+    user.email+
+    " · "+
+    user.mobile;
+
+}
+
+
+/* =========================
+   CHART
+========================= */
+
+new Chart(
+
+    document
+    .getElementById("growthChart"),
+
+    {
+
+        type:"line",
+
+        data:{
+
+            labels:[
+                "Jan",
+                "Feb",
+                "Mar",
+                "Apr",
+                "May",
+                "Jun",
+                "Jul",
+                "Aug"
+            ],
+
+            datasets:[{
+
+                label:"Portfolio",
+
+                data:[
+                    310000,
+                    325000,
+                    340000,
+                    365000,
+                    382000,
+                    415000,
+                    448000,
+                    482450
+                ],
+
+                borderWidth:3,
+
+                tension:.35
+
+            }]
+
+        },
+
+        options:{
+
+            responsive:true,
+
+            plugins:{
+
+                legend:{
+
+                    labels:{
+                        color:"#c9dbea"
+                    }
+
+                }
+
+            },
+
+            scales:{
+
+                x:{
+
+                    ticks:{
+                        color:"#8199af"
+                    }
+
+                },
+
+                y:{
+
+                    ticks:{
+                        color:"#8199af"
+                    }
+
+                }
+
+            }
+
+        }
+
+    }
+
+);
+
+
+/* START */
+
+renderStocks();
+renderWatch();
+loadProfile();
+
+</script>
+
+</body>
+</html>

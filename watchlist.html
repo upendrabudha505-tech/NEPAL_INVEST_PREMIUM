@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="ne">
+
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>मेरो वाचलिस्ट — Nepal Invest</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+
+.alert-box{
+    margin-top:25px;
+    padding:22px;
+    border-radius:18px;
+    background:linear-gradient(145deg,#0b2231,#07131d);
+    border:1px solid #214b61;
+}
+
+.alert-title{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+}
+
+.alert-title h2{
+    margin:0;
+}
+
+.demo-badge{
+    padding:6px 10px;
+    border-radius:20px;
+    background:#123344;
+    color:#42dcff;
+    font-size:11px;
+}
+
+.alert-card{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+    padding:16px;
+    margin-bottom:12px;
+    border-radius:12px;
+    background:#091a27;
+    border:1px solid #1e3c4e;
+}
+
+.stock-info strong{
+    display:block;
+    font-size:17px;
+}
+
+.stock-info span{
+    color:#8098a8;
+    font-size:13px;
+}
+
+.alert-price{
+    text-align:right;
+}
+
+.alert-price strong{
+    color:#42dcff;
+}
+
+.alert-status{
+    display:inline-block;
+    margin-top:6px;
+    padding:4px 8px;
+    border-radius:8px;
+    font-size:11px;
+}
+
+.triggered{
+    background:#153c31;
+    color:#67e0ae;
+}
+
+.waiting{
+    background:#382e14;
+    color:#f0ca67;
+}
+
+.alert-btn{
+    border:0;
+    padding:9px 13px;
+    border-radius:8px;
+    cursor:pointer;
+    background:#102c3b;
+    color:#42dcff;
+}
+
+.alert-btn:hover{
+    background:#17465b;
+}
+
+#alertPopup{
+    position:fixed;
+    right:25px;
+    bottom:25px;
+    width:330px;
+    padding:18px;
+    border-radius:15px;
+    background:#071923;
+    border:1px solid #42dcff;
+    box-shadow:0 15px 50px #0009;
+    display:none;
+    z-index:9999;
+}
+
+#alertPopup h3{
+    margin:0 0 8px;
+    color:#42dcff;
+}
+
+#alertPopup p{
+    color:#b7c9d4;
+    line-height:1.5;
+}
+
+.close-alert{
+    width:100%;
+    padding:9px;
+    border:0;
+    border-radius:8px;
+    background:#42dcff;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+<header class="top">
+
+<div class="logo">
+NEPAL<span>INVEST</span>
+<small>3D FINTECH</small>
+</div>
+
+<nav>
+<a href="index.html">होम</a>
+<a href="market.html">मार्केट</a>
+<a href="portfolio.html">पोर्टफोलियो</a>
+<a href="ipo.html">IPO</a>
+<a href="wallet.html">वालेट</a>
+<a href="payments.html">भुक्तानी</a>
+<a href="ai.html">AI</a>
+</nav>
+
+<a class="btn" href="login.html">
+लगइन
+</a>
+
+</header>
+
+
+<main>
+
+<div class="panel">
+
+<span class="cyan">
+⭐ मेरो वाचलिस्ट
+</span>
+
+<h1>
+मेरो वाचलिस्ट
+</h1>
+
+<p style="color:#9db3c9;line-height:1.8">
+Favorite stocks, target price र alerts.
+</p>
+
+
+<div id="appArea">
+
+<!-- WATCHLIST -->
+
+<div class="alert-box">
+
+<div class="alert-title">
+
+<h2>
+🔔 Price Alerts
+</h2>
+
+<span class="demo-badge">
+DEMO ALERT
+</span>
+
+</div>
+
+
+<!-- ALERT 1 -->
+
+<div class="alert-card">
+
+<div class="stock-info">
+
+<strong>HIDCL</strong>
+
+<span>
+Hydropower
+</span>
+
+</div>
+
+<div class="alert-price">
+
+<strong>
+रु. 235
+</strong>
+
+<br>
+
+<span class="alert-status triggered">
+Target पुग्यो
+</span>
+
+</div>
+
+<button
+class="alert-btn"
+onclick="showFakeAlert(
+'HIDCL',
+'रु. 235',
+'तपाईंले राखेको target price पुगेको छ!'
+)"
+>
+🔔 हेर्नुहोस्
+</button>
+
+</div>
+
+
+<!-- ALERT 2 -->
+
+<div class="alert-card">
+
+<div class="stock-info">
+
+<strong>NABIL</strong>
+
+<span>
+Commercial Bank
+</span>
+
+</div>
+
+<div class="alert-price">
+
+<strong>
+रु. 1,425
+</strong>
+
+<br>
+
+<span class="alert-status waiting">
+Target नपुगेको
+</span>
+
+</div>
+
+<button
+class="alert-btn"
+onclick="showFakeAlert(
+'NABIL',
+'रु. 1,425',
+'Market price तपाईंको target नजिक पुगेको छ।'
+)"
+>
+🔔 हेर्नुहोस्
+</button>
+
+</div>
+
+
+<!-- ALERT 3 -->
+
+<div class="alert-card">
+
+<div class="stock-info">
+
+<strong>SHIVM</strong>
+
+<span>
+Manufacturing
+</span>
+
+</div>
+
+<div class="alert-price">
+
+<strong>
+रु. 610
+</strong>
+
+<br>
+
+<span class="alert-status triggered">
+Target पुग्यो
+</span>
+
+</div>
+
+<button
+class="alert-btn"
+onclick="showFakeAlert(
+'SHIVM',
+'रु. 610',
+'SHIVM को demo target price trigger भएको छ।'
+)"
+>
+🔔 हेर्नुहोस्
+</button>
+
+</div>
+
+
+<!-- ALERT 4 -->
+
+<div class="alert-card">
+
+<div class="stock-info">
+
+<strong>NICL</strong>
+
+<span>
+Insurance
+</span>
+
+</div>
+
+<div class="alert-price">
+
+<strong>
+रु. 785
+</strong>
+
+<br>
+
+<span class="alert-status waiting">
+Watching
+</span>
+
+</div>
+
+<button
+class="alert-btn"
+onclick="showFakeAlert(
+'NICL',
+'रु. 785',
+'NICL तपाईंको watchlist मा monitoring भइरहेको छ।'
+)"
+>
+🔔 हेर्नुहोस्
+</button>
+
+</div>
+
+
+</div>
+
+</div>
+
+
+<div class="notice">
+
+🔔 <strong>DEMO ALERT SYSTEM</strong> —
+यी alerts वास्तविक NEPSE live alerts होइनन्।
+Demo website testing का लागि sample notification
+मात्र हुन्।
+
+</div>
+
+</div>
+
+</main>
+
+
+<!-- POPUP -->
+
+<div id="alertPopup">
+
+<h3>
+🔔 Nepal Invest Alert
+</h3>
+
+<p id="alertText"></p>
+
+<button
+class="close-alert"
+onclick="closeAlert()"
+>
+ठीक छ
+</button>
+
+</div>
+
+
+<script src="js/app.js"></script>
+<script src="js/watchlist.js"></script>
+
+
+<script>
+
+/* =========================================
+   FAKE / DEMO ALERT
+========================================= */
+
+function showFakeAlert(
+    symbol,
+    price,
+    message
+){
+
+    const popup =
+        document.getElementById(
+            "alertPopup"
+        );
+
+    const text =
+        document.getElementById(
+            "alertText"
+        );
+
+
+    text.innerHTML =
+        "<strong>" +
+        symbol +
+        "</strong><br><br>" +
+
+        "Demo Price: <strong>" +
+        price +
+        "</strong><br><br>" +
+
+        message;
+
+
+    popup.style.display =
+        "block";
+
+
+    /* AUTO CLOSE */
+
+    setTimeout(
+        function(){
+
+            popup.style.display =
+                "none";
+
+        },
+        7000
+    );
+
+}
+
+
+/* =========================================
+   CLOSE
+========================================= */
+
+function closeAlert(){
+
+    document
+    .getElementById(
+        "alertPopup"
+    )
+    .style.display =
+        "none";
+
+}
+
+
+/* =========================================
+   RANDOM DEMO ALERT
+========================================= */
+
+setTimeout(
+    function(){
+
+        showFakeAlert(
+            "NABIL",
+            "रु. 1,425",
+            "Demo market alert: तपाईंको watchlist stock monitoring मा छ।"
+        );
+
+    },
+    5000
+);
+
+</script>
+
+</body>
+</html>

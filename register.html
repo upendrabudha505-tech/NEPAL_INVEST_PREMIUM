@@ -1,0 +1,1830 @@
+<!doctype html>
+<html lang="ne">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>नेपाल इन्भेस्ट — खाता</title>
+
+<style>
+*{
+    box-sizing:border-box;
+}
+
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    color:#fff;
+    background:
+        radial-gradient(circle at 20% 10%,#123b50 0,transparent 30%),
+        radial-gradient(circle at 80% 90%,#102c45 0,transparent 35%),
+        #050d15;
+}
+
+.top{
+    min-height:75px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+    padding:15px 5%;
+    background:#07131fdd;
+    border-bottom:1px solid #1d4055;
+    backdrop-filter:blur(15px);
+}
+
+.logo{
+    font-size:22px;
+    font-weight:900;
+}
+
+.logo span{
+    color:#42dcff;
+}
+
+.logo small{
+    display:block;
+    color:#70899b;
+    font-size:9px;
+    letter-spacing:3px;
+}
+
+nav{
+    display:flex;
+    gap:16px;
+    flex-wrap:wrap;
+}
+
+nav a{
+    color:#abc0cf;
+    text-decoration:none;
+    font-size:14px;
+}
+
+nav a:hover{
+    color:#42dcff;
+}
+
+.btn{
+    border:0;
+    padding:11px 18px;
+    border-radius:10px;
+    color:#001018;
+    background:linear-gradient(90deg,#1596bb,#42dcff);
+    font-weight:bold;
+    cursor:pointer;
+    text-decoration:none;
+}
+
+main{
+    max-width:1000px;
+    margin:45px auto;
+    padding:20px;
+}
+
+.panel{
+    padding:35px;
+    border-radius:25px;
+    background:
+        linear-gradient(145deg,#0b1e2c,#06111b);
+    border:1px solid #21475d;
+    box-shadow:0 25px 80px #0008;
+}
+
+.cyan{
+    color:#42dcff;
+    font-weight:bold;
+}
+
+h1{
+    font-size:36px;
+    margin:12px 0;
+}
+
+.subtitle{
+    color:#91a8ba;
+    line-height:1.7;
+}
+
+.tabs{
+    display:flex;
+    gap:10px;
+    margin:25px 0;
+}
+
+.tab{
+    flex:1;
+    padding:13px;
+    border:1px solid #29495d;
+    border-radius:10px;
+    background:#091824;
+    color:#a9bfce;
+    cursor:pointer;
+}
+
+.tab.active{
+    color:#001018;
+    background:#42dcff;
+}
+
+.form{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:17px;
+}
+
+.full{
+    grid-column:1/-1;
+}
+
+label{
+    display:block;
+    color:#c2d4df;
+    font-size:14px;
+    margin-bottom:7px;
+}
+
+input,
+select{
+    width:100%;
+    padding:14px;
+    border-radius:10px;
+    border:1px solid #29495d;
+    background:#06121d;
+    color:white;
+    outline:none;
+}
+
+input:focus,
+select:focus{
+    border-color:#42dcff;
+    box-shadow:0 0 15px #42dcff22;
+}
+
+.password{
+    position:relative;
+}
+
+.password input{
+    padding-right:50px;
+}
+
+.eye{
+    position:absolute;
+    right:10px;
+    top:50%;
+    transform:translateY(-50%);
+    border:0;
+    background:none;
+    color:#9bb2c1;
+    cursor:pointer;
+    font-size:18px;
+}
+
+.strength{
+    margin-top:7px;
+    height:6px;
+    border-radius:10px;
+    background:#142936;
+    overflow:hidden;
+}
+
+.strength div{
+    width:0;
+    height:100%;
+    transition:.3s;
+}
+
+.strengthText{
+    font-size:12px;
+    margin-top:5px;
+    color:#8199a9;
+}
+
+.check{
+    display:flex;
+    align-items:flex-start;
+    gap:10px;
+    color:#9eb3c2;
+    line-height:1.6;
+}
+
+.check input{
+    width:auto;
+    margin-top:4px;
+}
+
+.submit{
+    width:100%;
+    padding:15px;
+    margin-top:8px;
+    border:0;
+    border-radius:11px;
+    background:linear-gradient(90deg,#1596bb,#42dcff);
+    color:#001018;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.message{
+    display:none;
+    padding:13px;
+    margin:15px 0;
+    border-radius:10px;
+    line-height:1.5;
+}
+
+.error{
+    display:block;
+    background:#35151d;
+    border:1px solid #753343;
+    color:#ff9aaa;
+}
+
+.success{
+    display:block;
+    background:#0b3025;
+    border:1px solid #286c54;
+    color:#70e6ba;
+}
+
+.profile{
+    display:none;
+}
+
+.profileGrid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:15px;
+    margin-top:25px;
+}
+
+.card{
+    padding:20px;
+    border-radius:15px;
+    background:#091c2a;
+    border:1px solid #23465c;
+}
+
+.card span{
+    display:block;
+    color:#849baa;
+    margin-top:7px;
+}
+
+.userHeader{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:15px;
+    margin-bottom:20px;
+}
+
+.avatar{
+    width:55px;
+    height:55px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:50%;
+    background:#42dcff;
+    color:#001018;
+    font-size:25px;
+    font-weight:bold;
+}
+
+.userInfo{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.logout{
+    background:#301820;
+    color:#ff9baa;
+    border:1px solid #67303d;
+    padding:11px 18px;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+.notice{
+    margin-top:25px;
+    padding:15px;
+    border-radius:12px;
+    background:#091a28;
+    border:1px solid #203e51;
+    color:#829aaa;
+    font-size:13px;
+    line-height:1.7;
+}
+
+.hidden{
+    display:none!important;
+}
+
+@media(max-width:700px){
+
+    .top{
+        flex-direction:column;
+    }
+
+    nav{
+        justify-content:center;
+    }
+
+    .form{
+        grid-template-columns:1fr;
+    }
+
+    .full{
+        grid-column:auto;
+    }
+
+    .profileGrid{
+        grid-template-columns:1fr;
+    }
+
+    h1{
+        font-size:28px;
+    }
+
+    .panel{
+        padding:20px;
+    }
+}
+</style>
+</head>
+
+
+<body>
+
+<header class="top">
+
+    <div class="logo">
+        NEPAL<span>INVEST</span>
+        <small>3D FINTECH</small>
+    </div>
+
+    <nav>
+        <a href="index.html">होम</a>
+        <a href="market.html">मार्केट</a>
+        <a href="portfolio.html">पोर्टफोलियो</a>
+        <a href="ipo.html">IPO</a>
+        <a href="wallet.html">वालेट</a>
+        <a href="payments.html">भुक्तानी</a>
+        <a href="ai.html">AI</a>
+    </nav>
+
+    <button
+        id="headerButton"
+        class="btn"
+        onclick="showLogin()"
+    >
+        लगइन
+    </button>
+
+</header>
+
+
+<main>
+
+<div class="panel">
+
+    <span class="cyan">
+        🔐 NEPAL INVEST ACCOUNT
+    </span>
+
+    <h1 id="pageTitle">
+        खाता बनाउनुहोस्
+    </h1>
+
+    <p class="subtitle" id="pageSubtitle">
+        Nepal Invest मा आफ्नो सुरक्षित investor profile
+        तयार गर्नुहोस्।
+    </p>
+
+
+    <!-- =============================================
+         TABS
+    ============================================== -->
+
+    <div class="tabs">
+
+        <button
+            id="registerTab"
+            class="tab active"
+            onclick="showRegister()"
+        >
+            📝 Register
+        </button>
+
+        <button
+            id="loginTab"
+            class="tab"
+            onclick="showLogin()"
+        >
+            🔐 Login
+        </button>
+
+    </div>
+
+
+    <!-- =============================================
+         REGISTER
+    ============================================== -->
+
+    <section id="registerSection">
+
+        <form id="registerForm">
+
+            <div class="form">
+
+                <div>
+                    <label>👤 पूरा नाम *</label>
+
+                    <input
+                        id="name"
+                        type="text"
+                        placeholder="पूरा नाम"
+                        required
+                    >
+                </div>
+
+
+                <div>
+                    <label>📱 मोबाइल नम्बर *</label>
+
+                    <input
+                        id="mobile"
+                        type="tel"
+                        maxlength="10"
+                        placeholder="98XXXXXXXX"
+                        required
+                    >
+                </div>
+
+
+                <div>
+                    <label>📧 Email *</label>
+
+                    <input
+                        id="email"
+                        type="email"
+                        placeholder="example@email.com"
+                        required
+                    >
+                </div>
+
+
+                <div>
+
+                    <label>🔐 Password *</label>
+
+                    <div class="password">
+
+                        <input
+                            id="password"
+                            type="password"
+                            placeholder="कम्तीमा 8 characters"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="eye"
+                            onclick="togglePassword('password',this)"
+                        >
+                            👁️
+                        </button>
+
+                    </div>
+
+                    <div class="strength">
+                        <div id="strengthBar"></div>
+                    </div>
+
+                    <div
+                        id="strengthText"
+                        class="strengthText"
+                    >
+                        Password strength
+                    </div>
+
+                </div>
+
+
+                <div>
+
+                    <label>🔐 Password पुनः लेख्नुहोस् *</label>
+
+                    <div class="password">
+
+                        <input
+                            id="confirm"
+                            type="password"
+                            placeholder="Password फेरि लेख्नुहोस्"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="eye"
+                            onclick="togglePassword('confirm',this)"
+                        >
+                            👁️
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <div>
+
+                    <label>📊 Investor Type</label>
+
+                    <select id="investorType">
+
+                        <option value="">
+                            छान्नुहोस्
+                        </option>
+
+                        <option>
+                            Long-Term Accumulator
+                        </option>
+
+                        <option>
+                            Balanced Investor
+                        </option>
+
+                        <option>
+                            Balanced Aggressive
+                        </option>
+
+                        <option>
+                            Short-Term Flipper
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div>
+
+                    <label>📈 Experience</label>
+
+                    <select id="experience">
+
+                        <option value="">
+                            छान्नुहोस्
+                        </option>
+
+                        <option>
+                            Beginner
+                        </option>
+
+                        <option>
+                            Intermediate
+                        </option>
+
+                        <option>
+                            Experienced
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div>
+
+                    <label>⚡ Risk Tolerance</label>
+
+                    <select id="risk">
+
+                        <option value="">
+                            छान्नुहोस्
+                        </option>
+
+                        <option>
+                            Low Risk
+                        </option>
+
+                        <option>
+                            Moderate Risk
+                        </option>
+
+                        <option>
+                            High Risk
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div>
+
+                    <label>💰 Investment Capital</label>
+
+                    <select id="capital">
+
+                        <option value="">
+                            छान्नुहोस्
+                        </option>
+
+                        <option>रु. ५० हजारभन्दा कम</option>
+                        <option>रु. ५० हजार – २ लाख</option>
+                        <option>रु. २ – ५ लाख</option>
+                        <option>रु. ५ – १० लाख</option>
+                        <option>रु. १० लाखभन्दा बढी</option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="full">
+
+                    <label>🎯 Investment Goal</label>
+
+                    <select id="goal">
+
+                        <option value="">
+                            छान्नुहोस्
+                        </option>
+
+                        <option>
+                            Long-Term Wealth Creation
+                        </option>
+
+                        <option>
+                            IPO Investment
+                        </option>
+
+                        <option>
+                            Dividend Income
+                        </option>
+
+                        <option>
+                            Short-Term Trading
+                        </option>
+
+                        <option>
+                            Mixed Strategy
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="full">
+
+                    <label class="check">
+
+                        <input
+                            id="terms"
+                            type="checkbox"
+                        >
+
+                        <span>
+                            म Nepal Invest को Terms &
+                            Conditions स्वीकार गर्छु।
+                        </span>
+
+                    </label>
+
+                </div>
+
+                <div class="full">
+
+                    <div
+                        id="registerMessage"
+                        class="message"
+                    ></div>
+
+                </div>
+
+                <div class="full">
+
+                    <button
+                        type="submit"
+                        class="submit"
+                    >
+                        🚀 खाता बनाउनुहोस्
+                    </button>
+
+                </div>
+
+            </div>
+
+        </form>
+
+    </section>
+
+
+    <!-- =============================================
+         LOGIN
+    ============================================== -->
+
+    <section
+        id="loginSection"
+        class="hidden"
+    >
+
+        <form id="loginForm">
+
+            <div class="form">
+
+                <div class="full">
+
+                    <label>📧 Email</label>
+
+                    <input
+                        id="loginEmail"
+                        type="email"
+                        placeholder="तपाईंको Email"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="full">
+
+                    <label>🔐 Password</label>
+
+                    <div class="password">
+
+                        <input
+                            id="loginPassword"
+                            type="password"
+                            placeholder="Password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="eye"
+                            onclick="togglePassword('loginPassword',this)"
+                        >
+                            👁️
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <div class="full">
+
+                    <div
+                        id="loginMessage"
+                        class="message"
+                    ></div>
+
+                </div>
+
+
+                <div class="full">
+
+                    <button
+                        type="submit"
+                        class="submit"
+                    >
+                        🔐 Login गर्नुहोस्
+                    </button>
+
+                </div>
+
+            </div>
+
+        </form>
+
+    </section>
+
+
+    <!-- =============================================
+         LOGGED USER PROFILE
+    ============================================== -->
+
+    <section
+        id="profileSection"
+        class="profile"
+    >
+
+        <div class="userHeader">
+
+            <div class="userInfo">
+
+                <div
+                    id="avatar"
+                    class="avatar"
+                >
+                    U
+                </div>
+
+                <div>
+
+                    <h2 id="userName">
+                        User
+                    </h2>
+
+                    <span
+                        id="userEmail"
+                        class="subtitle"
+                    >
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <button
+                class="logout"
+                onclick="logoutUser()"
+            >
+                🚪 Logout
+            </button>
+
+        </div>
+
+
+        <div class="profileGrid">
+
+            <div class="card">
+
+                🎯 Investor Type
+
+                <strong
+                    id="userInvestor"
+                >
+                -
+                </strong>
+
+                <span>
+                    तपाईंको investment persona
+                </span>
+
+            </div>
+
+
+            <div class="card">
+
+                ⚡ Risk
+
+                <strong
+                    id="userRisk"
+                >
+                -
+                </strong>
+
+                <span>
+                    Risk tolerance
+                </span>
+
+            </div>
+
+
+            <div class="card">
+
+                📈 Experience
+
+                <strong
+                    id="userExperience"
+                >
+                -
+                </strong>
+
+                <span>
+                    Investment experience
+                </span>
+
+            </div>
+
+
+            <div class="card">
+
+                💰 Capital
+
+                <strong
+                    id="userCapital"
+                >
+                -
+                </strong>
+
+                <span>
+                    Investment range
+                </span>
+
+            </div>
+
+
+            <div class="card">
+
+                🎯 Goal
+
+                <strong
+                    id="userGoal"
+                >
+                -
+                </strong>
+
+                <span>
+                    Main investment goal
+                </span>
+
+            </div>
+
+
+            <div class="card">
+
+                🔒 Account
+
+                <strong>
+                    Verified Demo
+                </strong>
+
+                <span>
+                    Nepal Invest account
+                </span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <div class="notice">
+
+        🔒 <strong>DEMO MODE</strong> —
+        यो frontend authentication system हो।
+        वास्तविक financial service का लागि secure
+        backend, database, password hashing,
+        KYC/OTP र official API आवश्यक हुन्छ।
+
+    </div>
+
+</div>
+
+</main>
+
+
+<script>
+
+/* =====================================================
+   NEPAL INVEST — ALL IN ONE AUTH SYSTEM
+===================================================== */
+
+
+/* =====================================================
+   STORAGE
+===================================================== */
+
+const USERS_KEY =
+    "nepalInvestUsers";
+
+const CURRENT_KEY =
+    "nepalInvestUser";
+
+
+/* =====================================================
+   GET USERS
+===================================================== */
+
+function getUsers(){
+
+    try{
+
+        return JSON.parse(
+            localStorage.getItem(
+                USERS_KEY
+            )
+        ) || [];
+
+    }catch(e){
+
+        return [];
+
+    }
+
+}
+
+
+/* =====================================================
+   CURRENT USER
+===================================================== */
+
+function getCurrentUser(){
+
+    try{
+
+        return JSON.parse(
+            localStorage.getItem(
+                CURRENT_KEY
+            )
+        );
+
+    }catch(e){
+
+        return null;
+
+    }
+
+}
+
+
+/* =====================================================
+   PAGE SWITCH
+===================================================== */
+
+function showRegister(){
+
+    document
+    .getElementById("registerSection")
+    .classList.remove("hidden");
+
+    document
+    .getElementById("loginSection")
+    .classList.add("hidden");
+
+    document
+    .getElementById("profileSection")
+    .style.display="none";
+
+
+    document
+    .getElementById("registerTab")
+    .classList.add("active");
+
+    document
+    .getElementById("loginTab")
+    .classList.remove("active");
+
+
+    document
+    .getElementById("pageTitle")
+    .innerText =
+        "खाता बनाउनुहोस्";
+
+}
+
+
+function showLogin(){
+
+    document
+    .getElementById("registerSection")
+    .classList.add("hidden");
+
+    document
+    .getElementById("loginSection")
+    .classList.remove("hidden");
+
+    document
+    .getElementById("profileSection")
+    .style.display="none";
+
+
+    document
+    .getElementById("registerTab")
+    .classList.remove("active");
+
+    document
+    .getElementById("loginTab")
+    .classList.add("active");
+
+
+    document
+    .getElementById("pageTitle")
+    .innerText =
+        "Login गर्नुहोस्";
+
+}
+
+
+/* =====================================================
+   PASSWORD SHOW/HIDE
+===================================================== */
+
+function togglePassword(
+    id,
+    button
+){
+
+    const input =
+        document.getElementById(id);
+
+
+    if(
+        input.type === "password"
+    ){
+
+        input.type = "text";
+
+        button.innerText = "🙈";
+
+    }else{
+
+        input.type = "password";
+
+        button.innerText = "👁️";
+
+    }
+
+}
+
+
+/* =====================================================
+   PASSWORD STRENGTH
+===================================================== */
+
+document
+.getElementById("password")
+.addEventListener(
+    "input",
+    function(){
+
+        const value =
+            this.value;
+
+        let score = 0;
+
+
+        if(value.length >= 8)
+            score++;
+
+        if(/[A-Z]/.test(value))
+            score++;
+
+        if(/[0-9]/.test(value))
+            score++;
+
+        if(/[^A-Za-z0-9]/.test(value))
+            score++;
+
+
+        const bar =
+            document.getElementById(
+                "strengthBar"
+            );
+
+        const text =
+            document.getElementById(
+                "strengthText"
+            );
+
+
+        bar.style.width =
+            (score * 25) + "%";
+
+
+        if(score === 0){
+
+            text.innerText =
+                "Password strength";
+
+        }else if(score === 1){
+
+            text.innerText =
+                "🔴 Weak";
+
+        }else if(score === 2){
+
+            text.innerText =
+                "🟡 Medium";
+
+        }else if(score === 3){
+
+            text.innerText =
+                "🟢 Strong";
+
+        }else{
+
+            text.innerText =
+                "💎 Very Strong";
+
+        }
+
+    }
+);
+
+
+/* =====================================================
+   MOBILE ONLY NUMBER
+===================================================== */
+
+document
+.getElementById("mobile")
+.addEventListener(
+    "input",
+    function(){
+
+        this.value =
+            this.value
+            .replace(/\D/g,"")
+            .slice(0,10);
+
+    }
+);
+
+
+/* =====================================================
+   REGISTER
+===================================================== */
+
+document
+.getElementById("registerForm")
+.addEventListener(
+    "submit",
+    function(e){
+
+        e.preventDefault();
+
+
+        const name =
+            document
+            .getElementById("name")
+            .value.trim();
+
+
+        const mobile =
+            document
+            .getElementById("mobile")
+            .value.trim();
+
+
+        const email =
+            document
+            .getElementById("email")
+            .value.trim()
+            .toLowerCase();
+
+
+        const password =
+            document
+            .getElementById("password")
+            .value;
+
+
+        const confirm =
+            document
+            .getElementById("confirm")
+            .value;
+
+
+        const terms =
+            document
+            .getElementById("terms")
+            .checked;
+
+
+        const message =
+            document
+            .getElementById(
+                "registerMessage"
+            );
+
+
+        /* VALIDATION */
+
+        if(name.length < 3){
+
+            showError(
+                message,
+                "कृपया पूरा नाम लेख्नुहोस्।"
+            );
+
+            return;
+
+        }
+
+
+        if(!/^9[678]\d{8}$/.test(mobile)){
+
+            showError(
+                message,
+                "कृपया valid Nepal mobile number राख्नुहोस्।"
+            );
+
+            return;
+
+        }
+
+
+        if(
+            !/^[^\s@]+@[^\s@]+\.[^\s@]+$/
+            .test(email)
+        ){
+
+            showError(
+                message,
+                "कृपया valid Email राख्नुहोस्।"
+            );
+
+            return;
+
+        }
+
+
+        if(password.length < 8){
+
+            showError(
+                message,
+                "Password कम्तीमा 8 characters हुनुपर्छ।"
+            );
+
+            return;
+
+        }
+
+
+        if(password !== confirm){
+
+            showError(
+                message,
+                "Password मिलेन।"
+            );
+
+            return;
+
+        }
+
+
+        if(!terms){
+
+            showError(
+                message,
+                "Terms स्वीकार गर्नुहोस्।"
+            );
+
+            return;
+
+        }
+
+
+        /* CHECK DUPLICATE */
+
+        const users =
+            getUsers();
+
+
+        const exists =
+            users.find(
+                function(user){
+
+                    return(
+                        user.email === email ||
+                        user.mobile === mobile
+                    );
+
+                }
+            );
+
+
+        if(exists){
+
+            showError(
+                message,
+                "यो Email वा Mobile बाट account पहिले नै बनेको छ।"
+            );
+
+            return;
+
+        }
+
+
+        /* CREATE ACCOUNT */
+
+        const user = {
+
+            id:
+                "NI-" + Date.now(),
+
+            name:name,
+
+            mobile:mobile,
+
+            email:email,
+
+            password:password,
+
+            investorType:
+                document
+                .getElementById(
+                    "investorType"
+                ).value,
+
+            experience:
+                document
+                .getElementById(
+                    "experience"
+                ).value,
+
+            risk:
+                document
+                .getElementById(
+                    "risk"
+                ).value,
+
+            capital:
+                document
+                .getElementById(
+                    "capital"
+                ).value,
+
+            goal:
+                document
+                .getElementById(
+                    "goal"
+                ).value,
+
+            createdAt:
+                new Date().toISOString()
+
+        };
+
+
+        users.push(user);
+
+
+        localStorage.setItem(
+            USERS_KEY,
+            JSON.stringify(users)
+        );
+
+
+        message.className =
+            "message success";
+
+
+        message.innerText =
+            "🎉 Account सफलतापूर्वक बन्यो! अब Login गर्नुहोस्।";
+
+
+        setTimeout(
+            function(){
+
+                showLogin();
+
+                document
+                .getElementById(
+                    "loginEmail"
+                )
+                .value =
+                    email;
+
+            },
+            1200
+        );
+
+    }
+);
+
+
+/* =====================================================
+   LOGIN
+===================================================== */
+
+document
+.getElementById("loginForm")
+.addEventListener(
+    "submit",
+    function(e){
+
+        e.preventDefault();
+
+
+        const email =
+            document
+            .getElementById(
+                "loginEmail"
+            )
+            .value
+            .trim()
+            .toLowerCase();
+
+
+        const password =
+            document
+            .getElementById(
+                "loginPassword"
+            )
+            .value;
+
+
+        const message =
+            document
+            .getElementById(
+                "loginMessage"
+            );
+
+
+        const users =
+            getUsers();
+
+
+        /* REGISTER नभएको */
+
+        if(users.length === 0){
+
+            showError(
+                message,
+                "❌ पहिले Register गर्नुहोस्।"
+            );
+
+            setTimeout(
+                showRegister,
+                1200
+            );
+
+            return;
+
+        }
+
+
+        /* FIND USER */
+
+        const user =
+            users.find(
+                function(item){
+
+                    return(
+                        item.email === email &&
+                        item.password === password
+                    );
+
+                }
+            );
+
+
+        if(!user){
+
+            showError(
+                message,
+                "❌ Email वा Password गलत छ।"
+            );
+
+            return;
+
+        }
+
+
+        /* CREATE SESSION */
+
+        const session = {
+
+            id:user.id,
+
+            name:user.name,
+
+            email:user.email,
+
+            mobile:user.mobile,
+
+            investorType:user.investorType,
+
+            experience:user.experience,
+
+            risk:user.risk,
+
+            capital:user.capital,
+
+            goal:user.goal,
+
+            loggedIn:true,
+
+            loginTime:
+                new Date().toISOString()
+
+        };
+
+
+        localStorage.setItem(
+            CURRENT_KEY,
+            JSON.stringify(session)
+        );
+
+
+        message.className =
+            "message success";
+
+
+        message.innerText =
+            "✅ Login सफल भयो!";
+
+
+        setTimeout(
+            function(){
+
+                showProfile();
+
+            },
+            700
+        );
+
+    }
+);
+
+
+/* =====================================================
+   SHOW PROFILE
+===================================================== */
+
+function showProfile(){
+
+    document
+    .getElementById(
+        "registerSection"
+    )
+    .classList.add("hidden");
+
+
+    document
+    .getElementById(
+        "loginSection"
+    )
+    .classList.add("hidden");
+
+
+    document
+    .getElementById(
+        "profileSection"
+    )
+    .style.display="block";
+
+
+    document
+    .getElementById(
+        "registerTab"
+    )
+    .classList.remove("active");
+
+
+    document
+    .getElementById(
+        "loginTab"
+    )
+    .classList.remove("active");
+
+
+    const user =
+        getCurrentUser();
+
+
+    if(!user)
+        return;
+
+
+    document
+    .getElementById(
+        "userName"
+    )
+    .innerText =
+        user.name;
+
+
+    document
+    .getElementById(
+        "userEmail"
+    )
+    .innerText =
+        user.email;
+
+
+    document
+    .getElementById(
+        "avatar"
+    )
+    .innerText =
+        user.name
+        .charAt(0)
+        .toUpperCase();
+
+
+    document
+    .getElementById(
+        "userInvestor"
+    )
+    .innerText =
+        user.investorType || "-";
+
+
+    document
+    .getElementById(
+        "userRisk"
+    )
+    .innerText =
+        user.risk || "-";
+
+
+    document
+    .getElementById(
+        "userExperience"
+    )
+    .innerText =
+        user.experience || "-";
+
+
+    document
+    .getElementById(
+        "userCapital"
+    )
+    .innerText =
+        user.capital || "-";
+
+
+    document
+    .getElementById(
+        "userGoal"
+    )
+    .innerText =
+        user.goal || "-";
+
+
+    document
+    .getElementById(
+        "headerButton"
+    )
+    .innerText =
+        "👤 " + user.name;
+
+}
+
+
+/* =====================================================
+   LOGOUT
+===================================================== */
+
+function logoutUser(){
+
+    localStorage.removeItem(
+        CURRENT_KEY
+    );
+
+
+    alert(
+        "🚪 Logout सफल भयो।"
+    );
+
+
+    showLogin();
+
+}
+
+
+/* =====================================================
+   ERROR
+===================================================== */
+
+function showError(
+    element,
+    text
+){
+
+    element.className =
+        "message error";
+
+    element.innerText =
+        text;
+
+}
+
+
+/* =====================================================
+   AUTO LOGIN SESSION
+===================================================== */
+
+window.addEventListener(
+    "load",
+    function(){
+
+        const user =
+            getCurrentUser();
+
+
+        if(
+            user &&
+            user.loggedIn === true
+        ){
+
+            showProfile();
+
+        }else{
+
+            showRegister();
+
+        }
+
+    }
+);
+
+</script>
+
+</body>
+</html>

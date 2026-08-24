@@ -1,0 +1,1250 @@
+<!doctype html>
+<html lang="ne">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>मेरो पोर्टफोलियो — Nepal Invest</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+
+/* ================================
+   IPO STRATEGY DASHBOARD
+================================ */
+
+.strategy-wrap{
+    margin-top:30px;
+}
+
+.strategy-header{
+    padding:28px;
+    border:1px solid #23445d;
+    border-radius:18px;
+    background:
+        radial-gradient(circle at 90% 10%,#123e55,#081522 55%);
+    margin-bottom:20px;
+}
+
+.strategy-header h2{
+    margin:10px 0;
+    font-size:30px;
+}
+
+.strategy-header p{
+    color:#9db3c9;
+    line-height:1.8;
+}
+
+.section-title{
+    margin:28px 0 14px;
+    color:#42dcff;
+    font-size:18px;
+}
+
+/* ALLOCATION */
+
+.allocation-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:15px;
+}
+
+.alloc-card{
+    padding:20px;
+    border:1px solid #24435b;
+    border-radius:15px;
+    background:#0b1b2b;
+}
+
+.alloc-card h3{
+    margin-bottom:8px;
+}
+
+.alloc-percent{
+    font-size:30px;
+    font-weight:bold;
+    color:#42dcff;
+}
+
+.progress{
+    height:8px;
+    background:#13283b;
+    border-radius:10px;
+    overflow:hidden;
+    margin:12px 0;
+}
+
+.progress span{
+    display:block;
+    height:100%;
+    background:linear-gradient(90deg,#42dcff,#42e0a2);
+}
+
+/* RISK */
+
+.risk-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:15px;
+}
+
+.risk-card{
+    padding:22px;
+    border-radius:16px;
+    border:1px solid #28465c;
+    background:#0b1b2b;
+}
+
+.risk-card ul{
+    padding-left:18px;
+    color:#a6bacb;
+    line-height:1.8;
+}
+
+.risk-low{
+    border-top:4px solid #42e0a2;
+}
+
+.risk-medium{
+    border-top:4px solid #ffd166;
+}
+
+.risk-high{
+    border-top:4px solid #ff6680;
+}
+
+/* CHECKLIST */
+
+.checklist{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+}
+
+.check{
+    background:#0b1b2b;
+    border:1px solid #233f56;
+    border-radius:12px;
+    padding:15px;
+}
+
+.check input{
+    transform:scale(1.2);
+    margin-right:10px;
+}
+
+.check small{
+    display:block;
+    color:#8198aa;
+    margin-top:6px;
+    margin-left:27px;
+}
+
+/* SCORE */
+
+.score-box{
+    margin-top:20px;
+    padding:20px;
+    background:#071521;
+    border:1px solid #254961;
+    border-radius:15px;
+}
+
+.score-number{
+    font-size:38px;
+    color:#42e0a2;
+    font-weight:bold;
+}
+
+/* EXIT */
+
+.rule-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+}
+
+.rule{
+    padding:20px;
+    border-radius:15px;
+    background:#0b1b2b;
+    border:1px solid #25455e;
+}
+
+.rule h3{
+    margin-bottom:10px;
+}
+
+.rule ul{
+    padding-left:20px;
+    color:#9db3c9;
+    line-height:1.9;
+}
+
+/* CASH */
+
+.cash-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:12px;
+}
+
+.cash-card{
+    padding:18px;
+    text-align:center;
+    border-radius:14px;
+    background:#0b1b2b;
+    border:1px solid #24455e;
+}
+
+.cash-card strong{
+    display:block;
+    font-size:25px;
+    color:#42dcff;
+    margin:8px 0;
+}
+
+/* CALCULATOR */
+
+.ipo-calc{
+    margin-top:20px;
+    padding:22px;
+    border:1px solid #24465e;
+    border-radius:16px;
+    background:#081725;
+}
+
+.ipo-calc input{
+    width:100%;
+    padding:13px;
+    margin:7px 0;
+    background:#06111d;
+    color:white;
+    border:1px solid #294962;
+    border-radius:9px;
+}
+
+.calc-result{
+    margin-top:15px;
+    padding:15px;
+    background:#0d2739;
+    border-radius:10px;
+    color:#42e0a2;
+}
+
+/* MOBILE */
+
+@media(max-width:900px){
+
+    .allocation-grid,
+    .risk-grid,
+    .cash-grid{
+        grid-template-columns:1fr 1fr;
+    }
+
+}
+
+@media(max-width:600px){
+
+    .allocation-grid,
+    .risk-grid,
+    .checklist,
+    .rule-grid,
+    .cash-grid{
+        grid-template-columns:1fr;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header class="top">
+
+<div class="logo">
+NEPAL<span>INVEST</span>
+<small>3D FINTECH</small>
+</div>
+
+<nav>
+
+<a href="index.html">होम</a>
+<a href="market.html">मार्केट</a>
+<a href="portfolio.html">पोर्टफोलियो</a>
+<a href="ipo.html">IPO</a>
+<a href="wallet.html">वालेट</a>
+<a href="payments.html">भुक्तानी</a>
+<a href="ai.html">AI</a>
+
+</nav>
+
+<a class="btn" href="login.html">
+लगइन
+</a>
+
+</header>
+
+
+<main>
+
+<div class="panel">
+
+<span class="cyan">
+💼 मेरो पोर्टफोलियो
+</span>
+
+<h1>
+मेरो पोर्टफोलियो
+</h1>
+
+<p style="color:#9db3c9;line-height:1.8">
+Holdings, profit/loss, allocation र growth.
+</p>
+
+<div id="appArea"></div>
+
+
+<!-- ==========================================
+     IPO INVESTMENT STRATEGY
+========================================== -->
+
+<div class="strategy-wrap">
+
+
+<div class="strategy-header">
+
+<span class="cyan">
+🇳🇵 NEPAL INVEST — IPO STRATEGY ENGINE
+</span>
+
+<h2>
+Diversified IPO Investment Portfolio
+</h2>
+
+<p>
+नेपालको IPO/NEPSE context लाई ध्यानमा राखेर
+sector diversification, risk management,
+fundamental screening, holding/exit rules र
+cash-flow management एउटै dashboard मा।
+</p>
+
+</div>
+
+
+<!-- ==========================================
+     1. PORTFOLIO ALLOCATION
+========================================== -->
+
+<h2 class="section-title">
+1️⃣ Portfolio Allocation Matrix
+</h2>
+
+<div class="allocation-grid">
+
+
+<div class="alloc-card">
+
+<h3>
+🏦 Commercial Banks
+</h3>
+
+<div class="alloc-percent">
+25%
+</div>
+
+<div class="progress">
+<span style="width:25%"></span>
+</div>
+
+<p>
+Core / relatively mature businesses,
+dividend तथा long-term exposureका लागि।
+</p>
+
+</div>
+
+
+<div class="alloc-card">
+
+<h3>
+💧 Hydropower
+</h3>
+
+<div class="alloc-percent">
+20%
+</div>
+
+<div class="progress">
+<span style="width:20%"></span>
+</div>
+
+<p>
+Growth-oriented allocation। Project quality,
+debt र generation capacity ध्यान दिनुहोस्।
+</p>
+
+</div>
+
+
+<div class="alloc-card">
+
+<h3>
+🛡️ Insurance
+</h3>
+
+<div class="alloc-percent">
+15%
+</div>
+
+<div class="progress">
+<span style="width:15%"></span>
+</div>
+
+<p>
+Life/non-life insurance exposureलाई
+अलग-अलग analyse गर्नुहोस्।
+</p>
+
+</div>
+
+
+<div class="alloc-card">
+
+<h3>
+🏭 Manufacturing
+</h3>
+
+<div class="alloc-percent">
+15%
+</div>
+
+<div class="progress">
+<span style="width:15%"></span>
+</div>
+
+<p>
+Earnings quality, operating margin र
+industry outlook हेर्नुहोस्।
+</p>
+
+</div>
+
+
+<div class="alloc-card">
+
+<h3>
+🏢 Investment / Infrastructure
+</h3>
+
+<div class="alloc-percent">
+15%
+</div>
+
+<div class="progress">
+<span style="width:15%"></span>
+</div>
+
+<p>
+Long-term infrastructure तथा diversified
+business exposure।
+</p>
+
+</div>
+
+
+<div class="alloc-card">
+
+<h3>
+💼 Microfinance / Others
+</h3>
+
+<div class="alloc-percent">
+10%
+</div>
+
+<div class="progress">
+<span style="width:10%"></span>
+</div>
+
+<p>
+Higher-risk segment भएकाले position size
+नियन्त्रित राख्ने।
+</p>
+
+</div>
+
+</div>
+
+
+<div class="notice">
+
+<strong>100% Allocation:</strong>
+
+25% Banks + 20% Hydropower + 15% Insurance
++ 15% Manufacturing + 15% Investment/Infrastructure
++ 10% Microfinance/Other.
+
+यो एउटा model allocation हो; सबै लगानीकर्ताका लागि एउटै allocation उपयुक्त हुँदैन।
+
+</div>
+
+
+<!-- ==========================================
+     2. RISK REWARD
+========================================== -->
+
+<h2 class="section-title">
+2️⃣ Risk–Reward Categorization
+</h2>
+
+<div class="risk-grid">
+
+
+<div class="risk-card risk-low">
+
+<h3>
+🟢 Low Risk
+</h3>
+
+<h2>
+30–40%
+</h2>
+
+<ul>
+
+<li>Established business</li>
+
+<li>Consistent earnings</li>
+
+<li>Strong net worth</li>
+
+<li>Reasonable debt</li>
+
+<li>Dividend potential</li>
+
+<li>Long-term core holding</li>
+
+</ul>
+
+</div>
+
+
+<div class="risk-card risk-medium">
+
+<h3>
+🟡 Medium Risk
+</h3>
+
+<h2>
+35–45%
+</h2>
+
+<ul>
+
+<li>Moderate earnings growth</li>
+
+<li>Good sector outlook</li>
+
+<li>Acceptable valuation</li>
+
+<li>Improving fundamentals</li>
+
+<li>Medium-term holding</li>
+
+</ul>
+
+</div>
+
+
+<div class="risk-card risk-high">
+
+<h3>
+🔴 High Risk
+</h3>
+
+<h2>
+15–25%
+</h2>
+
+<ul>
+
+<li>Early-stage projects</li>
+
+<li>High volatility</li>
+
+<li>Execution risk</li>
+
+<li>High growth expectations</li>
+
+<li>Small allocation only</li>
+
+</ul>
+
+</div>
+
+</div>
+
+
+<!-- ==========================================
+     3. FUNDAMENTAL CHECKLIST
+========================================== -->
+
+<h2 class="section-title">
+3️⃣ Core Fundamental Checklist
+</h2>
+
+<p style="color:#9db3c9;line-height:1.7">
+
+IPO लाई long-term holding मा राख्नुअघि
+तलका criteria manually verify गर्नुहोस्।
+</p>
+
+
+<div class="checklist">
+
+
+<label class="check">
+
+<input type="checkbox"
+class="fundamental">
+
+EPS positive / improving
+
+<small>
+Negative EPS भए long-term category मा राख्नुअघि
+विशेष कारण analyse गर्नुहोस्।
+</small>
+
+</label>
+
+
+<label class="check">
+
+<input type="checkbox"
+class="fundamental">
+
+Net Worth Per Share
+
+<small>
+Net worth र paid-up capital को quality evaluate गर्नुहोस्।
+</small>
+
+</label>
+
+
+<label class="check">
+
+<input type="checkbox"
+class="fundamental">
+
+Earnings Quality
+
+<small>
+Operating income, profit trend र
+one-off income छुट्याएर हेर्नुहोस्।
+</small>
+
+</label>
+
+
+<label class="check">
+
+<input type="checkbox"
+class="fundamental">
+
+Debt Level
+
+<small>
+विशेष गरी hydropower मा debt servicing capacity हेर्नुहोस्।
+</small>
+
+</label>
+
+
+<label class="check">
+
+<input type="checkbox"
+class="fundamental">
+
+Promoter Holding / Lock-in
+
+<small>
+Promoter तथा अन्य restricted shares को
+lock-in स्थिति prospectus बाट verify गर्नुहोस्।
+</small>
+
+</label>
+
+
+<label class="check">
+
+<input type="checkbox"
+class="fundamental">
+
+Project Completion
+
+<small>
+Hydropower भए construction/generation progress,
+completion status र project timeline verify गर्नुहोस्।
+</small>
+
+</label>
+
+
+<label class="check">
+
+<input type="checkbox"
+class="fundamental">
+
+Management Quality
+
+<small>
+Promoters, directors तथा management track record।
+</small>
+
+</label>
+
+
+<label class="check">
+
+<input type="checkbox"
+class="fundamental">
+
+Valuation
+
+<small>
+Issue price लाई earnings, net worth र sector peers सँग compare गर्नुहोस्।
+</small>
+
+</label>
+
+</div>
+
+
+<button
+class="btn"
+style="margin-top:18px"
+onclick="calculateFundamentalScore()">
+
+🔍 Fundamental Score निकाल्नुहोस्
+
+</button>
+
+
+<div
+id="fundamentalResult"
+class="score-box">
+
+Fundamental checklist पूरा गरेपछि score यहाँ देखिन्छ।
+
+</div>
+
+
+<!-- ==========================================
+     4. HOLD / FLIP STRATEGY
+========================================== -->
+
+<h2 class="section-title">
+4️⃣ Exit & Holding Strategy
+</h2>
+
+
+<div class="rule-grid">
+
+
+<div class="rule">
+
+<h3>
+💎 Long-Term Hold
+</h3>
+
+<ul>
+
+<li>Fundamentals लगातार सुधार हुँदैछ भने hold गर्ने</li>
+
+<li>Business/project execution राम्रो छ भने hold गर्ने</li>
+
+<li>Earnings growth thesis कायम छ भने hold गर्ने</li>
+
+<li>Valuation अत्यधिक महँगो नभएसम्म patience राख्ने</li>
+
+<li>Quarterly/periodic results review गर्ने</li>
+
+</ul>
+
+</div>
+
+
+<div class="rule">
+
+<h3>
+⚡ Listing-Day / Week Flip
+</h3>
+
+<ul>
+
+<li>IPO को primary thesis short-term gain मात्र हो भने exit plan पहिले बनाउने</li>
+
+<li>Listing पछि valuation अत्यधिक stretched भए partial exit विचार गर्ने</li>
+
+<li>Volume र price movement मात्र हेरेर blind buying नगर्ने</li>
+
+<li>Profit target र maximum acceptable loss पहिले निर्धारण गर्ने</li>
+
+<li>एकैपटक सबै position बेच्नुभन्दा partial exit प्रयोग गर्न सकिन्छ</li>
+
+</ul>
+
+</div>
+
+
+<div class="rule">
+
+<h3>
+📉 Sell / Reduce Position
+</h3>
+
+<ul>
+
+<li>Investment thesis materially बिग्रिएमा</li>
+
+<li>Project delay वा execution समस्या बढेमा</li>
+
+<li>Debt risk अत्यधिक बढेमा</li>
+
+<li>Earnings deterioration लगातार भएमा</li>
+
+<li>Portfolio मा एउटै sector अत्यधिक concentrated भएमा</li>
+
+</ul>
+
+</div>
+
+
+<div class="rule">
+
+<h3>
+🔄 Rebalance
+</h3>
+
+<ul>
+
+<li>6–12 महिनामा allocation review गर्ने</li>
+
+<li>कुनै sector target भन्दा धेरै बढेमा rebalance गर्ने</li>
+
+<li>नयाँ IPO आउँदा existing holdings सँग तुलना गर्ने</li>
+
+<li>Liquidity आवश्यकता अनुसार cash allocation कायम गर्ने</li>
+
+</ul>
+
+</div>
+
+</div>
+
+
+<!-- ==========================================
+     5. CASH MANAGEMENT
+========================================== -->
+
+<h2 class="section-title">
+5️⃣ Cash Flow & Capital Management
+</h2>
+
+
+<div class="cash-grid">
+
+
+<div class="cash-card">
+
+💵
+
+<strong>
+40%
+</strong>
+
+Liquid Cash
+
+</div>
+
+
+<div class="cash-card">
+
+🚀
+
+<strong>
+30%
+</strong>
+
+IPO Applications
+
+</div>
+
+
+<div class="cash-card">
+
+📈
+
+<strong>
+20%
+</strong>
+
+Secondary Market
+
+</div>
+
+
+<div class="cash-card">
+
+🛟
+
+<strong>
+10%
+</strong>
+
+Emergency Buffer
+
+</div>
+
+</div>
+
+
+<div class="panel" style="margin-top:15px">
+
+<h3>
+IPO Application Capital Plan
+</h3>
+
+<p style="color:#9db3c9;line-height:1.8">
+
+एकैपटक धेरै IPO खुल्दा आफ्नो सबै cash lock नगर्नुहोस्।
+पहिले आवश्यक liquidity छुट्याएर मात्र application capital
+निर्धारण गर्नुहोस्।
+</p>
+
+<ul style="padding-left:20px;color:#9db3c9;line-height:2">
+
+<li>
+Emergency/essential cash अलग राख्नुहोस्।
+</li>
+
+<li>
+IPO application को रकम settlement/allotment सम्म
+lock हुन सक्छ भन्ने कुरा ध्यान दिनुहोस्।
+</li>
+
+<li>
+एकै sector का धेरै IPO मा concentration घटाउनुहोस्।
+</li>
+
+<li>
+Secondary-market opportunity का लागि केही cash reserve राख्नुहोस्।
+</li>
+
+<li>
+Family members को account प्रयोग गर्दा प्रत्येक व्यक्तिको
+eligibility, KYC, BOID/CRN र applicable rules स्वतन्त्र रूपमा
+पालना गर्नुहोस्।
+</li>
+
+<li>
+अरूको account अनधिकृत रूपमा प्रयोग नगर्नुहोस्।
+</li>
+
+</ul>
+
+</div>
+
+
+<!-- ==========================================
+     IPO CAPITAL CALCULATOR
+========================================== -->
+
+<h2 class="section-title">
+🧮 IPO Capital Planner
+</h2>
+
+
+<div class="ipo-calc">
+
+<h3>
+Application Capital Estimate
+</h3>
+
+<input
+id="ipoAccounts"
+type="number"
+placeholder="कति eligible accounts?"
+>
+
+<input
+id="ipoUnits"
+type="number"
+placeholder="प्रति account units"
+value="10"
+>
+
+<input
+id="ipoPrice"
+type="number"
+placeholder="Issue Price (Rs.)"
+value="100"
+>
+
+<button
+class="btn"
+onclick="calculateIPOAmount()">
+
+Calculate Capital
+
+</button>
+
+
+<div
+id="ipoCalcResult"
+class="calc-result">
+
+Amount यहाँ देखिन्छ।
+
+</div>
+
+</div>
+
+
+<!-- ==========================================
+     PORTFOLIO RULES
+========================================== -->
+
+<h2 class="section-title">
+🎯 Nepal Invest Portfolio Rules
+</h2>
+
+
+<div class="panel">
+
+<ul style="
+padding-left:20px;
+color:#9db3c9;
+line-height:2;
+">
+
+<li>
+<strong>Rule 01:</strong>
+एकै sector मा अत्यधिक concentration नगर्ने।
+</li>
+
+<li>
+<strong>Rule 02:</strong>
+IPO price मात्र हेरेर company राम्रो/नराम्रो निष्कर्ष ननिकाल्ने।
+</li>
+
+<li>
+<strong>Rule 03:</strong>
+Prospectus, financial statements र risk factors पढ्ने।
+</li>
+
+<li>
+<strong>Rule 04:</strong>
+Hydropower मा project completion, generation capacity,
+debt र PPA सम्बन्धी जानकारी हेर्ने।
+</li>
+
+<li>
+<strong>Rule 05:</strong>
+Promoter lock-in तथा अन्य restrictions verify गर्ने।
+</li>
+
+<li>
+<strong>Rule 06:</strong>
+Listing gain र long-term investment लाई अलग strategy को रूपमा हेर्ने।
+</li>
+
+<li>
+<strong>Rule 07:</strong>
+Emergency cash कहिल्यै IPO मा lock नगर्ने।
+</li>
+
+<li>
+<strong>Rule 08:</strong>
+Guaranteed return भन्ने दाबीमा विश्वास नगर्ने।
+</li>
+
+</ul>
+
+</div>
+
+
+<div class="notice">
+
+⚠️ <strong>Risk Disclaimer:</strong>
+यो dashboard educational/informational framework हो।
+IPO allocation, EPS, valuation, lock-in, project completion तथा
+अन्य company-specific data प्रत्येक IPO को official prospectus,
+audited financial statements र applicable Nepalese regulations
+बाट verify गरेर मात्र निर्णय गर्नुहोस्। Past performance ले future
+return guarantee गर्दैन।
+
+</div>
+
+
+</div>
+
+</div>
+
+</main>
+
+
+<script src="js/app.js"></script>
+<script src="js/portfolio.js"></script>
+
+
+<script>
+
+/* =================================
+   FUNDAMENTAL SCORE
+================================= */
+
+function calculateFundamentalScore(){
+
+    const boxes =
+    document.querySelectorAll(".fundamental");
+
+    let checked=0;
+
+    boxes.forEach(function(box){
+
+        if(box.checked){
+            checked++;
+        }
+
+    });
+
+    const total=boxes.length;
+
+    const percentage =
+    Math.round(
+        (checked/total)*100
+    );
+
+
+    let message="";
+
+    if(percentage>=80){
+
+        message=
+        "🟢 Strong screening result — detailed company analysis गर्न योग्य।";
+
+    }
+    else if(percentage>=60){
+
+        message=
+        "🟡 Moderate result — थप financial/valuation research आवश्यक।";
+
+    }
+    else{
+
+        message=
+        "🔴 Weak screening result — long-term holding अघि थप research आवश्यक।";
+
+    }
+
+
+    document
+    .getElementById("fundamentalResult")
+    .innerHTML=
+
+    "<div class='score-number'>"+
+    percentage+
+    "%"+
+    "</div>"+
+
+    "<p>"+
+
+    checked+
+    " / "+
+    total+
+    " criteria selected."+
+
+    "</p><br>"+
+
+    "<p>"+message+"</p>";
+
+}
+
+
+/* =================================
+   IPO CAPITAL CALCULATOR
+================================= */
+
+function calculateIPOAmount(){
+
+    const accounts =
+    Number(
+        document.getElementById("ipoAccounts").value
+    );
+
+    const units =
+    Number(
+        document.getElementById("ipoUnits").value
+    );
+
+    const price =
+    Number(
+        document.getElementById("ipoPrice").value
+    );
+
+
+    if(
+        accounts<=0 ||
+        units<=0 ||
+        price<=0
+    ){
+
+        document
+        .getElementById("ipoCalcResult")
+        .innerText=
+        "कृपया valid values राख्नुहोस्।";
+
+        return;
+
+    }
+
+
+    const total =
+    accounts*
+    units*
+    price;
+
+
+    document
+    .getElementById("ipoCalcResult")
+    .innerHTML=
+
+    "<strong>Estimated Application Amount</strong><br><br>"+
+
+    "Accounts: "+
+    accounts+
+
+    "<br>Units/account: "+
+    units+
+
+    "<br>Issue Price: Rs. "+
+    price+
+
+    "<br><br>"+
+
+    "<strong>Total: Rs. "+
+    total.toLocaleString()+
+    "</strong>";
+
+}
+
+</script>
+
+</body>
+</html>

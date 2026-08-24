@@ -1,0 +1,1 @@
+const c=document.getElementById('chart');if(c)new Chart(c,{type:'line',data:{labels:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug'],datasets:[{label:'Portfolio Value',data:[310000,325000,340000,365000,382000,415000,448000,482450],borderWidth:3,tension:.35}]},options:{plugins:{legend:{labels:{color:'#c7d8e8'}}},scales:{x:{ticks:{color:'#829ab0'}},y:{ticks:{color:'#829ab0'}}}}});

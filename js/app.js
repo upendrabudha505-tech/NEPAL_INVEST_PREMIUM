@@ -1,0 +1,1 @@
+function demoAlert(x){alert(x+' अहिले Demo Mode मा छ। वास्तविक सेवा जोड्न official API र secure backend आवश्यक हुन्छ।')}

@@ -1,0 +1,1 @@
+appArea.innerHTML=`<div class="cards">${['Account','Payment','Wallet','IPO','Market','Portfolio','Security','AI Help'].map(x=>`<div class="card"><strong>${x}</strong><small>Help & FAQ</small></div>`).join('')}</div><a class="btn" href="ai.html">🤖 AI Help</a>`;

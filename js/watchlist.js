@@ -1,0 +1,1 @@
+appArea.innerHTML=`<div class="cards">${['NABIL','NTC','HIDCL','SHIVM'].map(x=>`<div class="card"><strong>${x}</strong><small>Target Price Alert</small><button class="btn" onclick="demoAlert('Price Alert')">Set Alert</button></div>`).join('')}</div>`;
